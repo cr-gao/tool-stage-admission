@@ -1,0 +1,35 @@
+{
+  "root": "/root/autodl-tmp/fixtures",
+  "family": "analysis",
+  "scale": "large",
+  "n_tasks": 10,
+  "n_requests": 60,
+  "rate": 4.0,
+  "n_cap": 64,
+  "k": 4,
+  "seed": 0,
+  "slo": 10.0,
+  "executor_url": "http://127.0.0.1:8100",
+  "model_url": "http://127.0.0.1:8000/v1",
+  "model": "qwen3-8b",
+  "out": "/root/autodl-tmp/runs/sweep1_large_r4_N64/K4",
+  "fn": "<function cmd_run at 0x7f9f8a4297e0>",
+  "wall_s": 23.49373769760132,
+  "executor_stats": {
+    "k": 4,
+    "running": 0,
+    "queued": 0
+  },
+  "summary": {
+    "n": 60,
+    "n_correct": 60,
+    "n_error": 0,
+    "p50_s": 3.957874059677124,
+    "p95_s": 6.150069570541381,
+    "mean_s": 4.09795081615448,
+    "goodput_rps": 2.5539527561509936,
+    "throughput_rps": 2.5539527561509936,
+    "tool_fraction": 0.5619372747155458,
+    "mean_tool_queue_s": 1.579173703988393
+  }
+}

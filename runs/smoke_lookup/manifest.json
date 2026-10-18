@@ -1,0 +1,35 @@
+{
+  "root": "/root/autodl-tmp/fixtures",
+  "family": "lookup",
+  "scale": null,
+  "n_tasks": 5,
+  "n_requests": 5,
+  "rate": 1.0,
+  "n_cap": 8,
+  "k": 4,
+  "seed": 0,
+  "slo": 10.0,
+  "executor_url": "http://127.0.0.1:8100",
+  "model_url": "http://127.0.0.1:8000/v1",
+  "model": "qwen3-8b",
+  "out": "/root/autodl-tmp/runs/smoke_lookup",
+  "fn": "<function cmd_run at 0x7f0b52321870>",
+  "wall_s": 4.7367377281188965,
+  "executor_stats": {
+    "k": 4,
+    "running": 0,
+    "queued": 0
+  },
+  "summary": {
+    "n": 5,
+    "n_correct": 5,
+    "n_error": 0,
+    "p50_s": 0.6107451915740967,
+    "p95_s": 0.662971830368042,
+    "mean_s": 0.6062644958496094,
+    "goodput_rps": 1.0556128206235587,
+    "throughput_rps": 1.0556128206235587,
+    "tool_fraction": 0.00882822059874484,
+    "mean_tool_queue_s": 0.00013074874877929687
+  }
+}

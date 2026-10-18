@@ -1,0 +1,35 @@
+{
+  "root": "/root/autodl-tmp/fixtures",
+  "family": "analysis",
+  "scale": "large",
+  "n_tasks": 3,
+  "n_requests": 3,
+  "rate": 1.0,
+  "n_cap": 8,
+  "k": 4,
+  "seed": 0,
+  "slo": 10.0,
+  "executor_url": "http://127.0.0.1:8100",
+  "model_url": "http://127.0.0.1:8000/v1",
+  "model": "qwen3-8b",
+  "out": "/root/autodl-tmp/runs/smoke_analysis_large",
+  "fn": "<function cmd_run at 0x7f33b1a457e0>",
+  "wall_s": 5.586792469024658,
+  "executor_stats": {
+    "k": 4,
+    "running": 0,
+    "queued": 0
+  },
+  "summary": {
+    "n": 3,
+    "n_correct": 3,
+    "n_error": 0,
+    "p50_s": 2.2916829586029053,
+    "p95_s": 2.3045440435409548,
+    "mean_s": 2.2220123608907065,
+    "goodput_rps": 0.5369980502263768,
+    "throughput_rps": 0.5369980502263768,
+    "tool_fraction": 0.6213924728982579,
+    "mean_tool_queue_s": 0.0001223882039388021
+  }
+}

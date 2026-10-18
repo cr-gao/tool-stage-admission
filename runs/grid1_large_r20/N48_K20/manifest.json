@@ -1,0 +1,46 @@
+{
+  "root": "/root/autodl-tmp/fixtures",
+  "family": "analysis",
+  "scale": "large",
+  "n_tasks": 10,
+  "n_requests": 200,
+  "rate": 20.0,
+  "n_cap": 48,
+  "k": 20,
+  "seed": 0,
+  "slo": 10.0,
+  "executor_url": "http://127.0.0.1:8100",
+  "model_url": "http://127.0.0.1:8000/v1",
+  "model": "qwen3-8b",
+  "cpu_stat": "/sys/fs/cgroup/cpu.stat",
+  "out": "/root/autodl-tmp/runs/grid1_large_r20/N48_K20",
+  "fn": "<function cmd_run at 0x7f8396031c60>",
+  "wall_s": 17.30859375,
+  "executor_stats": {
+    "k": 20,
+    "running": 0,
+    "queued": 0
+  },
+  "summary": {
+    "n": 200,
+    "n_correct": 200,
+    "n_error": 0,
+    "p50_s": 4.138479113578796,
+    "p95_s": 6.509142637252807,
+    "mean_s": 4.263011362552643,
+    "goodput_rps": 11.556339906781206,
+    "throughput_rps": 11.556339906781206,
+    "tool_fraction": 0.5574680665537042,
+    "mean_tool_queue_s": 0.6706759417057038
+  },
+  "monitor": {
+    "duration_s": 17.30925464630127,
+    "n_samples": 82,
+    "engine_idle_frac": 0.024390243902439025,
+    "mean_running": 12.75609756097561,
+    "max_running": 21.0,
+    "max_waiting": 0.0,
+    "cpu_cores_used": 18.15831735233976,
+    "nr_throttled": 0
+  }
+}
