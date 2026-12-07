@@ -1,0 +1,49 @@
+{
+  "root": "/root/autodl-tmp/hardware-investigation/fixtures",
+  "family": "analysis",
+  "scale": "large",
+  "n_tasks": 10,
+  "n_requests": 200,
+  "rate": 20.0,
+  "n_cap": 48,
+  "k": 64,
+  "seed": 0,
+  "slo": 10.0,
+  "executor_url": "http://127.0.0.1:8100",
+  "model_url": "http://127.0.0.1:8000/v1",
+  "model": "qwen3-8b",
+  "cpu_stat": "/sys/fs/cgroup/cpu.stat",
+  "out": "/root/autodl-tmp/hardware-investigation/runs/repro_modern_s0_K64",
+  "fn": "<function cmd_run at 0x7f18a903a660>",
+  "schema_version": 2,
+  "wall_s": 12.475085020065308,
+  "executor_stats": {
+    "k": 64,
+    "running": 0,
+    "queued": 0
+  },
+  "summary": {
+    "n": 200,
+    "n_correct": 200,
+    "n_error": 0,
+    "p50_s": 1.390916347503662,
+    "p95_s": 2.41339498758316,
+    "mean_s": 1.5150758838653564,
+    "goodput_rps": 16.034542185451386,
+    "throughput_rps": 16.034542185451386,
+    "tool_fraction": 0.18374730107202958,
+    "mean_tool_queue_s": 0.00010908722877502442
+  },
+  "monitor": {
+    "duration_s": 12.475507291965187,
+    "n_samples": 60,
+    "n_valid_samples": 60,
+    "engine_idle_frac": 0.03333333333333333,
+    "mean_running": 18.533333333333335,
+    "max_running": 31.0,
+    "max_waiting": 0.0,
+    "cpu_cores_used": 12.285153895001041,
+    "nr_throttled": 11
+  },
+  "timing_note": "legacy latency_s starts at coroutine wake; scheduled_latency_s includes generator lag; monotonic spans available in requests.jsonl"
+}

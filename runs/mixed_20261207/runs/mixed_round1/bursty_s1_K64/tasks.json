@@ -1,0 +1,3602 @@
+[
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.123011177109895,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 41354598.05,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 104.38,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 20.13,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-large-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.19036204572164,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-large-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 41455874.26,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-large-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 5438.29,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-large-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 104.08,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-large-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.2,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_large.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-0",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'C'? Round to 4 decimals.",
+    "answer": 33.91479388083736,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'C'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-1",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'LATAM'? Round to 2 decimals.",
+    "answer": 413057.47,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-2",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-3",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 44? Round to 4 decimals.",
+    "answer": 106.55,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 44].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-4",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'LATAM'? Round to 4 decimals.",
+    "answer": 21.06,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'LATAM'].groupby('category').value.median().max()"
+  },
+  {
+    "id": "analysis-small-1-5",
+    "family": "analysis",
+    "prompt": "What is the mean of the value column for rows with category 'H'? Round to 4 decimals.",
+    "answer": 33.81001595659805,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.category == 'H'].value.mean()"
+  },
+  {
+    "id": "analysis-small-1-6",
+    "family": "analysis",
+    "prompt": "What is the total value (sum of the value column) for region 'APAC'? Round to 2 decimals.",
+    "answer": 419269.82999999996,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'APAC'].value.sum()"
+  },
+  {
+    "id": "analysis-small-1-7",
+    "family": "analysis",
+    "prompt": "Which user_id has the largest total value? Report that user's total value, rounded to 2 decimals.",
+    "answer": 3506.6400000000003,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df.groupby('user_id').value.sum().max()"
+  },
+  {
+    "id": "analysis-small-1-8",
+    "family": "analysis",
+    "prompt": "What is the 95th percentile of the value column for rows with day <= 246? Round to 4 decimals.",
+    "answer": 103.80699999999997,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.day <= 246].value.quantile(0.95)"
+  },
+  {
+    "id": "analysis-small-1-9",
+    "family": "analysis",
+    "prompt": "Among categories, what is the largest per-category median of the value column, for region 'EU'? Round to 4 decimals.",
+    "answer": 20.95,
+    "fixture": "/root/autodl-tmp/hardware-investigation/fixtures/events_small.csv",
+    "reference_sql": "",
+    "reference_pandas": "df[df.region == 'EU'].groupby('category').value.median().max()"
+  }
+]

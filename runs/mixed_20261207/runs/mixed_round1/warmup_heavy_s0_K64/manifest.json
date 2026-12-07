@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "fixtures": "/root/autodl-tmp/hardware-investigation/fixtures",
+  "out": "/root/autodl-tmp/hardware-investigation/runs/mixed_round1/warmup_heavy_s0_K64",
+  "pattern": "heavy",
+  "seed": 0,
+  "k": 64,
+  "requests": 160,
+  "rate": 20,
+  "n_cap": 48,
+  "summary": {
+    "n": 160,
+    "n_correct": 160,
+    "n_error": 0,
+    "p50_s": 5.813395619392395,
+    "p95_s": 7.734981191158294,
+    "mean_s": 5.744396035373211,
+    "goodput_rps": 9.624282779093042,
+    "throughput_rps": 9.624282779093042,
+    "tool_fraction": 0.6569320993407297,
+    "mean_tool_queue_s": 0.00023337304592132568
+  },
+  "monitor": {
+    "duration_s": 16.62651015073061,
+    "n_samples": 78,
+    "n_valid_samples": 78,
+    "engine_idle_frac": 0.038461538461538464,
+    "mean_running": 12.102564102564102,
+    "max_running": 23.0,
+    "max_waiting": 0.0,
+    "cpu_cores_used": 18.686576929455484,
+    "nr_throttled": 128
+  },
+  "by_class": {
+    "large": {
+      "n": 160,
+      "n_correct": 160,
+      "n_error": 0,
+      "p50_s": 5.813395619392395,
+      "p95_s": 7.734981191158294,
+      "mean_s": 5.744396035373211,
+      "goodput_rps": 9.624282779093042,
+      "throughput_rps": 9.624282779093042,
+      "tool_fraction": 0.6569320993407297,
+      "mean_tool_queue_s": 0.00023337304592132568
+    }
+  }
+}

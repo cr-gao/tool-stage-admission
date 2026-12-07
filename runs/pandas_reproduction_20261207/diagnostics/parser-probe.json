@@ -1,0 +1,162 @@
+[
+  {
+    "label": "default",
+    "rep": 0,
+    "wall": 0.14306960068643093,
+    "cpu": 0.6739400010000001,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "default",
+    "rep": 1,
+    "wall": 0.14161129714921117,
+    "cpu": 0.663735429,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "default",
+    "rep": 2,
+    "wall": 0.12163048703223467,
+    "cpu": 0.5859188450000001,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "default",
+    "rep": 3,
+    "wall": 0.10865508206188679,
+    "cpu": 0.5203808099999998,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "c",
+    "rep": 0,
+    "wall": 0.11060415906831622,
+    "cpu": 0.530037954,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "c",
+    "rep": 1,
+    "wall": 0.1108306972309947,
+    "cpu": 0.54130514,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "c",
+    "rep": 2,
+    "wall": 0.11221479764208198,
+    "cpu": 0.5406284160000001,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "c",
+    "rep": 3,
+    "wall": 0.12397660268470645,
+    "cpu": 0.5698056789999999,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "arrow",
+    "rep": 0,
+    "wall": 0.7777290381491184,
+    "cpu": 0.812864909,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "arrow",
+    "rep": 1,
+    "wall": 0.696144474670291,
+    "cpu": 0.7304270239999999,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "arrow",
+    "rep": 2,
+    "wall": 0.7499201158061624,
+    "cpu": 0.7848409520000006,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "arrow",
+    "rep": 3,
+    "wall": 0.6556548089720309,
+    "cpu": 0.6904433809999997,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "arrow_1",
+    "rep": 0,
+    "wall": 0.7812126860953867,
+    "cpu": 0.8175327210000001,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "arrow_1",
+    "rep": 1,
+    "wall": 0.7454607603140175,
+    "cpu": 0.7808487069999988,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "arrow_1",
+    "rep": 2,
+    "wall": 0.6505884863436222,
+    "cpu": 0.6855527680000009,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "arrow_1",
+    "rep": 3,
+    "wall": 0.7938464968465269,
+    "cpu": 0.8302193870000014,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "default_1",
+    "rep": 0,
+    "wall": 0.11362575367093086,
+    "cpu": 0.5985361029999989,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "default_1",
+    "rep": 1,
+    "wall": 0.12158326944336295,
+    "cpu": 0.5876541840000016,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "default_1",
+    "rep": 2,
+    "wall": 0.10365209821611643,
+    "cpu": 0.5046846729999999,
+    "rows": 5000000,
+    "arrow_threads": 1
+  },
+  {
+    "label": "default_1",
+    "rep": 3,
+    "wall": 0.11481431918218732,
+    "cpu": 0.5518517379999999,
+    "rows": 5000000,
+    "arrow_threads": 1
+  }
+]

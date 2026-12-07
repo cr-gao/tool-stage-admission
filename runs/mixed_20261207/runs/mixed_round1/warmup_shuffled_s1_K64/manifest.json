@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "fixtures": "/root/autodl-tmp/hardware-investigation/fixtures",
+  "out": "/root/autodl-tmp/hardware-investigation/runs/mixed_round1/warmup_shuffled_s1_K64",
+  "pattern": "shuffled",
+  "seed": 1,
+  "k": 64,
+  "requests": 160,
+  "rate": 20,
+  "n_cap": 48,
+  "summary": {
+    "n": 160,
+    "n_correct": 160,
+    "n_error": 0,
+    "p50_s": 2.3837342262268066,
+    "p95_s": 3.949513614177704,
+    "mean_s": 2.119580905139446,
+    "goodput_rps": 14.297405687455552,
+    "throughput_rps": 14.297405687455552,
+    "tool_fraction": 0.3892996455569809,
+    "mean_tool_queue_s": 8.981078863143921e-05
+  },
+  "monitor": {
+    "duration_s": 11.193122714292258,
+    "n_samples": 53,
+    "n_valid_samples": 53,
+    "engine_idle_frac": 0.03773584905660377,
+    "mean_running": 17.169811320754718,
+    "max_running": 33.0,
+    "max_waiting": 0.0,
+    "cpu_cores_used": 12.483173960166384,
+    "nr_throttled": 0
+  },
+  "by_class": {
+    "small": {
+      "n": 80,
+      "n_correct": 80,
+      "n_error": 0,
+      "p50_s": 1.116410732269287,
+      "p95_s": 2.3819468021392822,
+      "mean_s": 1.3316448628902435,
+      "goodput_rps": 8.464597442233096,
+      "throughput_rps": 8.464597442233096,
+      "tool_fraction": 0.016104182594009808,
+      "mean_tool_queue_s": 8.940398693084717e-05
+    },
+    "large": {
+      "n": 80,
+      "n_correct": 80,
+      "n_error": 0,
+      "p50_s": 2.69003164768219,
+      "p95_s": 3.9838432550430296,
+      "mean_s": 2.907516947388649,
+      "goodput_rps": 7.213101785586226,
+      "throughput_rps": 7.213101785586226,
+      "tool_fraction": 0.5576581847399613,
+      "mean_tool_queue_s": 9.021759033203124e-05
+    }
+  }
+}
