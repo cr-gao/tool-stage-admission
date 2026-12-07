@@ -1,6 +1,250 @@
-# Experiment log
+# Experiment log and conclusions
 
-One entry per run or setup step. Fields: why, which changes, exact commands, result, conclusion.
+This is the single maintained hardware-investigation record. Reproduction commands
+are in the root README. New code belongs on main; raw data, environment records,
+figures and summaries belong on results. The December results links below target
+that branch but are **pending publication**. Code and this log are committed
+separately from the prepared results payload; no push is included.
+Local prepared payload: `runs/results_export_20261207/`.
+
+## Next protocol: characterize resources before expanding the policy sweep
+
+Status: proposed, not launched. The completed measurements below establish a
+quota-sensitive regime, not cache or memory-bandwidth attribution. Two seeds
+are insufficient for a final benefit-region claim.
+
+### What to measure and how to distinguish causes
+
+| Question | Measurements | Controlled comparison and interpretation |
+|---|---|---|
+| Are threads runnable but unable to execute? | Per-process/thread CPU time, state, context switches, `/proc/PID/task/TID/schedstat` runtime and run-queue delay when available; cgroup quota and CPU PSI | Separate executor workers, vLLM engine/frontend and load generator by PID/TID. Correlate delays with tool spans and throttled periods. Wall minus process CPU is not itself a scheduler-wait measurement, especially for multithreaded tools. |
+| Are native thread pools oversubscribed? | Actual live/active thread counts, per-thread CPU time, library/version/thread configuration | Sweep tool-native threads 1/2/4/6 separately from process concurrency K. OMP/BLAS limits do not control pandas 3.1 parser threads. A count of sleeping threads does not demonstrate CPU contention. |
+| Is memory capacity/reclaim responsible? | RSS, lower-frequency PSS, cgroup anon/file memory, page faults, memory PSI, reclaim/refault and OOM events | Compare persistent versus per-call dataframes with a fixed memory budget. Account for shared pages; summed RSS overcounts them. Page faults are not CPU-cache misses. |
+| Is it storage or file-cache behavior? | Per-process I/O, cgroup io.stat/io.pressure, major faults, read/parse phase duration | Warm-file reads versus separately prepared cold-file conditions and preloaded frames. Preloading removes parsing/allocation too, so it is not a pure disk intervention. Do not drop host caches on a shared rental. |
+| Is it CPU cache or DRAM bandwidth? | With permissions: cycles, instructions, IPC, model-specific LLC events/MPKI, memory-stall events; socket memory-controller read/write bandwidth | Compare working sets below/above measured LLC size and streaming versus compute kernels, then real tools. Control instructions/work, placement, frequency and quota. LLC misses alone do not prove bandwidth saturation; compare bandwidth with a measured local sustainable baseline. |
+| Is NUMA/SMT placement involved? | CPU/socket/core/SMT topology, worker affinity, numa_maps, permitted NUMA counters | Compare one NUMA node, distributed placement, and disjoint physical-core sets at fixed total allocation. Affinity is not isolation from a shared parent quota. Uncore traffic may include other tenants. |
+
+On the present container, perf_event_open is denied and scheduler tracepoints
+are unavailable. Probe procfs scheduler statistics before relying on them;
+zeros may mean accounting is disabled. CPU/memory/I/O PSI and procfs accounting
+can support a scheduling/reclaim investigation, but cannot replace LLC or IMC
+counters. For definitive cache/bandwidth claims, use a dedicated host with
+PMU/uncore access (possibly a separate CPU-only host for tool characterization),
+then validate end-to-end findings on the GPU deployment. Do not present the
+CPU-only machine as a reproduction of the co-located GPU mechanism.
+
+References for measurement semantics: [Linux scheduler statistics](https://www.kernel.org/doc/html/latest/scheduler/sched-stats.html),
+[PSI](https://www.kernel.org/doc/html/latest/accounting/psi.html), and
+[Intel PCM](https://github.com/intel/pcm). PCM access and supported events must
+be checked on the actual host; no privileged collection has been performed.
+
+### Papers and implications for workload selection
+
+| Source | Relevant observation | Implication for our experiment |
+|---|---|---|
+| [Choi et al., Not All AI Agents Are Equal, sections IV-C and V-A](https://arxiv.org/html/2609.19947v1) | Concurrent tools expose CPU, disk and memory bottlenecks depending on task. Their CPU admission policy helps retrieval QA but hurts SWE-bench in the tested setting. LLMs are remote APIs. | Include retrieval, coding and a remote-wait control; do not assume every tool benefits from a cap or transfer their speedups to co-located inference. |
+| [AgentCgroup v3, section 3](https://arxiv.org/html/2602.09345v3) | Coding-agent measurements show tool-driven memory bursts and memory-limited concurrency despite low average CPU demand. | Record persistent state plus peak memory and retain burst/idle intervals. Do not model a coding agent as a continuous CPU spinner. |
+| [AgentSysBench v1, sections 3 and 5](https://arxiv.org/html/2608.15127v1) | Its applications combine components with different resource affinities and exhibit task/invocation-dependent behavior. | Select a few distinct tool families and measure each locally before assembling a mixture; do not label every slowdown CPU contention. |
+| [TraceLab](https://arxiv.org/abs/2606.30560) | Coding-agent traces expose long loops and diverse, heavy-tailed tool durations. | Preserve session structure, fan-out and temporal clustering when trace fields permit. A duration trace is not a CPU, cache or memory-demand trace. |
+| [DABstep paper](https://arxiv.org/abs/2506.23719) and [dataset introduction](https://huggingface.co/blog/dabstep) | Realistic multi-step data-analysis tasks require understanding and cross-referencing data/documents. This is a task benchmark, not a hardware profile. | Start with a stratified subset and replay actual validated parsing/filtering/join/aggregation calls. Keep task answers as correctness gates. |
+
+Use DABstep-style analysis as the first extension closest to our current code:
+20-30 selected tasks spanning small/large data, joins, aggregation and text
+processing, selected without regard to whether K helps. Pin dataset revisions,
+library versions, generated programs and expected results. Measure original
+input sizes first. Any scaled copies must be labeled synthetic sensitivity tests.
+Retain pandas 2.3.3 as the historical control; use a separately pinned modern
+stack for application relevance rather than choosing an older parser to force load.
+
+Add local retrieval (fixed corpus/index, BM25 or CPU vector search with a fixed
+embedding input) and a small set of pinned repository search/test/build commands.
+Run recorded commands in per-task workspaces with timeouts and output checks.
+For coding, keep child processes and native threading in the accounting. Add
+remote-wait calls as a negative control; deterministic local emulation is useful
+for repeatability but must not be called a real network trace.
+
+Do not invent a universal production mix such as 50/30/20. Report each family
+alone first, then explicit sensitivity mixtures and trace-derived proportions
+only when a suitable trace supplies them. Separate tool-trace replay from a
+smaller real-agent validation so model accuracy does not obscure hardware effects.
+
+### Bounded larger rounds
+
+1. **Instrumentation pilot:** collect procfs/PSI plus worker phase timing at
+   100-200 ms, retain quota samples at 20 ms, and sample PSS more slowly. Map
+   PID start times to roles to handle reuse. Compare sampler-on/off paired runs;
+   require measured p95 and CPU overhead below a predeclared 3% target or reduce
+   sampling/detail. Measure 100-200 ms traces first; use finer sampling only for
+   a selected mechanism case. Check disabled/missing counters explicitly.
+2. **Tool-only characterization:** three families, K=1/4/8/16/20/32, five paired
+   repetitions, 60 seconds offered work plus a bounded drain: 90 conditions.
+   Calibrate per-family arrival rate from isolated demand; record arrivals,
+   completions, timeouts and queue slope rather than assuming steady state.
+   Start with one native thread, then sweep 1/2/4/6 at selected K values.
+   Instrument child CPU time separately: process_time excludes subprocess CPU.
+3. **Larger existing mixed control:** N48, K20/K64, seeds 0-4; rate 10/15/20;
+   shuffled and 10/40/160-request clustered blocks; 3,200 measured requests and
+   320 warmup per condition. This is 120 conditions and 384,000 measured
+   requests. Nominal arrival time alone is about 8.5 hours; startup, warmup,
+   drain and failures add time. Smoke-test each new configuration first.
+   Counterbalance order and report per-seed effects, backlog growth and
+   run-level uncertainty; do not claim stable p99 from 200 requests per class.
+4. **Mechanism replay:** inference-only versus fixed inference plus independently
+   scheduled tool traces, with identical prompts, token budgets and cache policy.
+   Hold offered inference arrivals fixed; still record achieved batching, since
+   service delays can change batches even with a fixed input schedule. Compare
+   CPU-heavy, memory-streaming and real-tool disturbances. Synthetic kernels
+   isolate mechanisms but are not application evidence.
+5. **Real-agent validation:** run the selected analysis/retrieval/coding tasks
+   end-to-end after tool characterization. Sweep N on training seeds, freeze it,
+   and compare K on held-out seeds against the best N-only baseline. Report
+   per-class correctness and latency; preserve negative results.
+
+Run these as separate bounded rounds with a listener handoff, not one enormous
+Cartesian-product job. No new remote jobs have been launched by this cleanup.
+The mixed driver now exposes rate, N and block size while preserving round-1
+defaults. The additional profiler/replay and application adapters are planned,
+not implemented or validated yet.
+
+### Commit separation
+
+- **Main:** application timing/metric fixes and tests, pinned environment,
+  parser/reproduction/mixed drivers, capability/resource collectors, analysis
+  scripts, the listener, README instructions, and this one consolidated log.
+- **Results:** prepared `runs/results_export_20261207/` contains `runs/`,
+  `figures/` and a SHA256 manifest. Copy its contents into a results-branch
+  checkout when publication is authorized. It contains 327 evidence/figure
+  files before the manifest; raw original downloads remain locally intact.
+  Setup logs/installers/transient PIDs are excluded. Capability records omit
+  host identity fields and GPU UUID; that transformation is declared in the manifest.
+- Intermediate hardware docs, provider setup/download scripts and obsolete
+  wrappers were moved to ignored `.codex-notes/cleanup_20261207/`, not committed.
+  Existing course reports and research notes are unchanged. Published links
+  in this log become live only after the results payload is pushed.
+
+Cleanup validation: 23 selected application/analysis/driver tests passed;
+`git diff --check` passed. All 327 payload checksums were verified and known
+session credential patterns were absent. Larger-round defaults preserve the
+completed round-1 configuration; no fresh remote performance result is claimed.
+
+## 2026-12-07 ? Mixed-workload round
+
+December 7, 2026. Completed evidence, not a planned result.
+
+### Baseline
+
+The executor is pinned to pandas 2.3.3. The earlier reproduction established that
+pandas 3.1.2 makes the same CSV tasks substantially faster, so the tool cap often
+does not bind. Restoring pandas 2.3.3 restored the cap benefit on the replacement
+machine. The exact historical pandas version is unknown; this is a controlled
+reproduction of the effect, not a byte-identical historical environment.
+See the reproduction section below.
+
+One RTX PRO 6000 Blackwell serves Qwen3-8B through vLLM. CPU tools share a
+22-CPU-equivalent cgroup quota with inference support and the harness; this is
+not 22 dedicated cores. CPU PMU/scheduler tracing and GPU profiling remain
+unavailable in the container.
+
+### Round 1: same mixture, different ordering
+
+Fixed N=48, K=64 versus 20, 20 Poisson arrivals/s, two seeds. Each condition
+has 160 warmup and 400 measured requests. All 12 measured runs completed with
+4,800/4,800 correct answers and zero errors. K=64 is effectively uncapped for
+these serial-tool agents under N=48. Small/large CSVs contain 50,000/5,000,000 rows.
+
+The positive control uses only large requests. Mixed cases use exactly 50/50
+small and large tasks, either shuffled or in alternating blocks of 40 large,
+40 small requests (roughly two seconds per block). Paired K runs have identical
+task lists and scheduled arrival offsets. Shuffled and clustered cases have
+the same task multiset within each seed. Seed 1 reverses condition and K order.
+
+Values below are means of two per-run scheduled-arrival p95s, not pooled p95s.
+Throttling columns list seed 0 / seed 1 counts over the whole measured run.
+
+| Pattern | Class | p95 K64 (s) | p95 K20 (s) | Throttled periods K64 | K20 |
+|---|---|---:|---:|---:|---:|
+| All heavy | Large | 14.731 | 13.717 | 319 / 317 | 0 / 0 |
+| 50/50 shuffled | Small | 2.180 | 2.168 | 9 / 15 | 0 / 0 |
+| 50/50 shuffled | Large | 3.955 | 3.958 | 9 / 15 | 0 / 0 |
+| 50/50 clustered | Small | 3.260 | 2.800 | 96 / 117 | 2 / 1 |
+| 50/50 clustered | Large | 4.874 | 4.432 | 96 / 117 | 2 / 1 |
+
+![Per-class latency, both seeds](https://github.com/cr-gao/tool-stage-admission/blob/results/figures/hardware_20261207/mixed_round1/class_p95.png)
+
+Clustering matters even with the same average mix. K20 reduces clustered
+small-request p95 by 7.9% and 18.4% in the two seeds; large-request reductions
+are 5.8% and 11.7%. Shuffled results show no consistent material benefit.
+
+In clustered runs, large-tool mean worker wall/CPU time changes from
+2.067/1.677 s at K64 to 1.592/1.592 s at K20. Small tools take about 20 ms,
+but small-request mean N wait falls from 0.681 to 0.374 s. Their added mean
+K wait is about 0.154 s. Thus the observed improvement is consistent with
+reducing heavy-work interference and global-admission backlog, rather than
+making the small tool itself substantially faster.
+
+![Observed concurrency and quota timeline, seed 1](https://github.com/cr-gao/tool-stage-admission/blob/results/figures/hardware_20261207/mixed_round1/clustered_timeline.png)
+
+The timeline uses actual worker start/end timestamps; it is not a duration
+stack. Throttling accumulates during high-concurrency bursts. Whole-run CPU
+averages (clustered K64: 15.68 CPU-equivalents) hide short quota-saturating bursts.
+Mean model-call wall time decreases from 1.316 to 1.251 s. This is HTTP/model
+wall time, not GPU kernel duration or proof of a particular starving thread.
+
+
+## 2026-12-07 ? Parser-version reproduction
+
+### Completed reproduction
+
+The reproduction exited successfully. All eight measured runs returned 200/200
+correct answers with zero request errors (1,600 total). Changing the executor
+to pandas 2.3.3 restored the tool-cap benefit in both paired seeds:
+
+| Executor | Seed | p50 K64 → K20 (s) | p95 K64 → K20 (s) | Throttled periods K64 → K20 |
+|---|---:|---:|---:|---:|
+| pandas 2.3.3 | 0 | 5.216 → 4.642 | 8.095 → 7.712 | 151 → 0 |
+| pandas 2.3.3 | 1 | 5.964 → 5.400 | 9.179 → 8.700 | 152 → 0 |
+| pandas 3.1.2 | 0 | 1.391 → 1.385 | 2.413 → 2.432 | 11 → 11 |
+| pandas 3.1.2 | 1 | 1.404 → 1.422 | 2.619 → 2.710 | 16 → 15 |
+
+With pandas 2.3.3, K20 lowers p50 by 9.5–11.0% and p95 by 4.7–5.2%.
+Mean worker wall time falls from about 2.39 s to 1.60 s; mean worker CPU time
+falls from about 1.73 s to 1.60 s. The large wall-minus-CPU gap at K64 largely
+disappears at K20, consistent with descheduling/throttling under the shared
+quota. Peak worker concurrency falls from 37–38 to 20. Mean model-call wall
+time per request falls from about 1.391 s to 1.187 s (14.7%). This is host-side
+HTTP/model-call timing, not a GPU kernel measurement.
+
+### Separating parser efficiency from parallelism
+
+After the model/executor services exited, the same CSV and groupby/max operation
+were measured in isolated processes. Below are means of four repetitions after
+discarding each setting's first repetition:
+
+| Parser | CSV read (s) | Complete tool (s wall) | Complete tool (s CPU) |
+|---|---:|---:|---:|
+| pandas 2.3.3 default | 1.338 | 1.497 | 1.498 |
+| pandas 3.1.2, max_threads=1 | 0.464 | 0.623 | 0.623 |
+| pandas 3.1.2, max_threads=6 | 0.114 | 0.272 | 0.704 |
+
+The default modern path was similar to the six-thread setting. Thus even with
+parallelism disabled, the modern parser is substantially faster. Parallel reads
+further reduce wall time, while increasing CPU work relative to modern serial
+parsing. This is not simply a change from one worker to six equally expensive
+threads: both parser efficiency and parallel execution changed.
+
+**Conclusion:** pandas-version drift explains the disappearance of the heavy
+CPU regime in the new batch. The same machine can reproduce the qualitative
+historical contention and K benefit when the older tool stack is restored.
+This strengthens the shared-quota interference explanation but does not yet
+identify a particular stalled vLLM thread or GPU critical-path interval. Two
+seeds and fixed version order remain limitations. Exact historical package
+versions are still unverified; this is a controlled mechanism reproduction.
+
+Raw evidence is saved locally in `runs/pandas_reproduction_20261207/`, including
+the run manifests, request/worker spans, and isolated parser measurements.
+
+Investigation date: December 7, 2026. Results publication remains pending.
+
 
 ## 2026-10-17 — Rented box provisioning (pro6000)
 

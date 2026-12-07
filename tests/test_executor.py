@@ -39,6 +39,25 @@ async def test_result_reports_fifo_timing_and_k(pool):
     assert r["t_enqueue"] <= r["t_start"] <= r["t_end"]
     assert r["t_end"] - r["t_start"] >= 0.05
     assert r["k"] == 2
+    w = r["worker"]
+    assert r["start_mono_s"] <= w["start_mono_s"] <= w["end_mono_s"] <= r["end_mono_s"]
+    # Windows Python 3.10 monotonic clock can have ~16 ms resolution.
+    assert w["wall_s"] >= 0.03 and 0 <= w["cpu_s"] < w["wall_s"]
+    assert r["dispatch_s"] >= 0 and r["return_s"] >= 0
+
+
+def failing_tool():
+    raise RuntimeError("diagnostic failure")
+
+
+async def test_worker_failure_retains_timing():
+    p = ToolPool(k=1, k_max=1, tools={"fail": failing_tool})
+    try:
+        r = await p.run("fail", {})
+        assert "diagnostic failure" in r["result"]["error"]
+        assert r["worker"]["error"] and r["worker"]["wall_s"] >= 0
+    finally:
+        p.shutdown()
 
 
 async def test_raising_k_allows_more_parallelism(pool):

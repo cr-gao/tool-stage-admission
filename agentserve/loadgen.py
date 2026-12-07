@@ -20,15 +20,24 @@ def arrival_times(rate: float, n: int, seed: int) -> list:
 async def run_open_loop(tasks, rate: float, n_requests: int, n_cap: int, run_fn, seed: int) -> list:
     sem = asyncio.Semaphore(n_cap)
     t0 = time.time()
+    mono0 = time.monotonic()
     schedule = arrival_times(rate, n_requests, seed)
 
     async def one(i: int):
-        await asyncio.sleep(max(0.0, t0 + schedule[i] - time.time()))
+        scheduled = mono0 + schedule[i]
+        await asyncio.sleep(max(0.0, scheduled - time.monotonic()))
+        wake = time.monotonic()
         t_arrival = time.time()
         async with sem:
+            admit_mono = time.monotonic()
             t_admit = time.time()
             rec = await run_fn(tasks[i % len(tasks)], f"{seed}-{i}-{uuid.uuid4().hex[:6]}")
-        rec.update(t_arrival=t_arrival, t_admit=t_admit, latency_s=rec["t_end"] - t_arrival)
+        end_mono = time.monotonic()
+        # Retain legacy latency for historical comparison; expose scheduled latency explicitly.
+        rec.update(t_arrival=t_arrival, t_admit=t_admit, latency_s=rec["t_end"] - t_arrival,
+                   t_scheduled=t0 + schedule[i], scheduled_mono_s=scheduled,
+                   wake_mono_s=wake, admit_mono_s=admit_mono, end_mono_s=end_mono,
+                   generator_lag_s=wake - scheduled, scheduled_latency_s=end_mono - scheduled)
         return rec
 
     return list(await asyncio.gather(*[one(i) for i in range(n_requests)]))

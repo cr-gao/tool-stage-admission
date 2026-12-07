@@ -1,6 +1,7 @@
 # agentserve: measuring tool-stage admission control for LLM agent serving
 
 Course project (CS 395T, Fall 2026).
+Hardware findings and next experiment: [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md).
 Plan: `docs/PLAN.md`. Every run is logged in `docs/EXPERIMENT_LOG.md`. Prior-work notes: `docs/research/`.
 
 ## What it measures
@@ -27,13 +28,13 @@ agentserve/monitor.py    vLLM /metrics + cgroup cpu.stat sampler
 agentserve/analysis.py   collect_runs, latency-vs-K, stage breakdown, N x K heatmaps
 agentserve/__main__.py   CLI: fixtures | executor | run | figures
 experiments/             sweep_k.sh, sweep_n.sh, grid.sh and process-management scripts for the remote box
-tests/                   26 unit tests (pytest); no GPU needed
+tests/                   unit tests (pytest); no GPU needed
 ```
 
 ## Reproduce (single Linux box with one GPU)
 
 ```bash
-uv venv .venv --python 3.10 && source .venv/bin/activate && uv pip install -e ".[dev]" vllm
+uv venv .venv --python 3.12 && source .venv/bin/activate && uv pip install -e ".[dev]" vllm
 pytest -q
 
 # 1. model server
@@ -54,13 +55,17 @@ bash experiments/grid.sh analysis large 20 200 grid1 "32 48 64" "16 20 24 32 64"
 python -m agentserve figures --runs runs/grid1 --out figures/grid1
 ```
 
+For the pinned hardware experiment environment, use the instructions below; the generic setup above does not pin tool CPU cost across pandas versions.
+
+Instrumented runs additionally save `requests.jsonl`, `samples.jsonl`, and `tasks.json`.
 Each run writes `requests.csv` (one row per request) and `manifest.json` (arguments, summary,
 monitor data). `figures` writes `summary.csv`, `latency_vs_k.png` or `grid.png`, and one
 `timeline_*.png` per run.
 
 ## Definitions
 
-- Latency is measured from scheduled arrival, so admission waits for N and K are included.
+- `scheduled_latency_s` includes generator lag plus N and K admission waits.
+- Legacy `latency_s` and CLI manifest quantiles start at actual generator wakeup; they omit generator lag. The mixed-round analysis explicitly uses scheduled latency.
 - `tool_fraction` = total tool execution time / (total LLM time + total tool execution time).
 - `goodput_rps` = correct requests finishing within the SLO per second of run span.
 - `engine_idle_frac` = fraction of 200 ms samples with `vllm:num_requests_running == 0`.
@@ -71,3 +76,59 @@ monitor data). `figures` writes `summary.csv`, `latency_vs_k.png` or `grid.png`,
 Raw run outputs (`runs/`) and rendered figures (`figures/`) are kept off `main` on the `results`
 branch of this repository, e.g.
 `https://raw.githubusercontent.com/cr-gao/tool-stage-admission/results/figures/grid1_large_r20/grid.png`.
+
+## Reproduce the hardware experiments
+
+Use Linux x86_64 / Python 3.12 and a compatible NVIDIA driver. These commands
+assume this checkout is `$BASE/repo`, the verified Qwen3-8B model is `$BASE/model`,
+and the generated fixtures are `$BASE/fixtures`. The package lock is specific
+to this experiment environment; it is not a general project dependency policy.
+
+```bash
+export BASE=/root/autodl-tmp/hardware-investigation
+cd "$BASE/repo"
+python3.12 -m venv "$BASE/venv"
+"$BASE/venv/bin/python" -m pip install -r experiments/hardware-requirements.txt
+"$BASE/venv/bin/python" -m pip check
+# Isolate the older parser in the executor; keep the serving environment intact.
+"$BASE/venv/bin/python" -m pip install --no-deps --target "$BASE/diagnostics/pandas233" pandas==2.3.3 pytz==2025.2
+"$BASE/venv/bin/python" -m agentserve fixtures --root "$BASE/fixtures"
+"$BASE/venv/bin/python" experiments/hardware_probe.py --out "$BASE/artifacts/capabilities.json"
+bash experiments/reproduce_pandas.sh
+bash experiments/run_mixed_round.sh
+```
+
+The parser comparison writes a fresh `runs/pandas_reproduction` directory;
+set `OUT` to a new path to repeat it. Existing run directories are preserved.
+
+Obtain the model from the official Qwen3-8B repository and record the exact
+revision and file hashes. The results payload preserves the revisions/hashes
+used in the completed runs. Model weights are not included in Git.
+The launchers set native thread limits before importing libraries and shut down
+their own services on completion. They do not release the rented instance.
+Run only one service-owning launcher at a time.
+
+`run_mixed_round.sh` defaults reproduce round 1: N48, 20 requests/s, K64/K20,
+two seeds, 160 warmup and 400 measured requests, 40-request heavy/light blocks.
+It refuses to overwrite its output. `BASE`, `OUT`, `SEEDS`, `REQUESTS`,
+`WARMUP_REQUESTS`, `RATE`, `N_CAP`, and `BLOCK` are configurable. Mixed request
+counts must be divisible by twice BLOCK. Larger protocols remain planned;
+see the experiment log before selecting parameters.
+
+```bash
+# Parser benchmark: run each variant in an otherwise idle environment.
+"$BASE/venv/bin/python" experiments/benchmark_parser.py "$BASE/fixtures/events_large.csv" --out modern-parser.json
+PYTHONPATH="$BASE/diagnostics/pandas233" "$BASE/venv/bin/python" experiments/benchmark_parser.py "$BASE/fixtures/events_large.csv" --out legacy-parser.json
+# Analyze downloaded round 1 (includes per-class CSV and a seed-1 timeline).
+python experiments/analyze_mixed_round.py runs/mixed_20261207/runs/mixed_round1
+```
+
+For long jobs, run the existing local listener rather than polling:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\experiments\watch_hardware.ps1 -Port 54802
+```
+
+The listener targets the current AutoDL endpoint/base directory. Enter the SSH
+password interactively, keep the window awake, and return after its notification.
+It cannot invoke Codex automatically; closing it does not stop remote jobs.
