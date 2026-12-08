@@ -672,3 +672,50 @@ Stage means are stable across seeds: with K=20 tool exec stays 1.47-1.51 s and L
 | 64 | 64 | 0.648 | 0.705 | 0 | 0.62 | 0.0001 | 0.003 | 0.5% | 1.1 | 18 |
 
 **Conclusion:** at the same 20 req/s where the heavy family shows an 11% gain from K, the light family is flat within 0.01 s across all six cells (p50 0.64-0.66 s, equal to the unloaded 0.61 s). Tool CPU is ~1 core and neither cap ever binds (at most 18 requests in the engine against N=32). The tool executor adds no measurable overhead in the low-phi regime. Note the GPU is far from saturated here (p50 unchanged from unloaded); the GPU-bound side of the light family would need a much higher rate.
+
+## 2026-12-08 — Final mechanism characterization (completed)
+
+Run: `final_20261209_041345` (remote timestamp UTC). All 64 jobs exited successfully. Local measurement archive: `.codex-notes/final-analysis.tar.gz`; extracted records and generated figures: `.codex-notes/final-analysis/`. No commit/push performed. Reproduce with `python -m experiments.run_final_round`; analyze with `python -m experiments.analyze_final_round --input <run> --out <analysis>`.
+
+Setup: RTX PRO 6000 Blackwell 96 GB, Xeon 8470Q, shared 22-core cgroup quota, 110 GiB limit. Qwen3-8B served by vLLM; fixed validated payment operations with two interleaved real LLM interpretations per session. Payments expanded 16x (2,211,776 rows); single-thread native-library settings. Correctness covers deterministic tool outputs, not generated prose. Three repetitions per primary condition; report run-level comparisons, not independent-request significance. Profiler paired p95 changes: -0.18%, +2.07%, +3.04%; median 2.07%, so primary runs retained instrumentation. This short gate does not establish overhead under every load.
+
+### Persistent-worker mechanism diagnostic
+
+Each measured operation executes both payment stages. All K workers complete a warmup behind a barrier. Preload setup is excluded; reload uses warm page cache, not cold disk. Means below average three run means.
+
+| Mode | K | Operation wall s | CPU s | Operations/s |
+|---|---:|---:|---:|---:|
+| reload | 1 | 1.387 | 1.387 | 0.721 |
+| reload | 20 | 1.634 | 1.634 | 12.037 |
+| reload | 48 | 4.689 | 2.171 | 10.025 |
+| preload | 1 | 1.059 | 1.059 | 0.944 |
+| preload | 20 | 1.255 | 1.255 | 15.729 |
+| preload | 48 | 3.849 | 1.780 | 12.250 |
+
+At K48 vs K20, reload wall increases 2.87x, CPU cost 1.33x, and throughput falls 16.7%. Preload still shows 3.07x wall and 1.42x CPU, with throughput falling 22.1%. Thus parsing is a material cost but removing it does not remove the concurrency penalty. Preload increases throughput 30.7% at K20 and 22.2% at K48; these are persistent-worker diagnostic gains, not end-to-end session gains.
+
+Cgroup CPU use: reload K20 19.81 cores vs K48 21.87; throttled periods 0% vs 98.7%. Preload: 19.83 vs 21.96 cores; 0% vs 99.1%. The large wall/CPU gap at K48 is consistent with quota-induced off-CPU delay; wall minus CPU is not an exact scheduler-wait measurement. CPU cost also rises, so waiting alone is insufficient to explain slowdown.
+
+Phase-level evidence (reload K20 -> K48, seconds per invocation; read/copy/validate occur twice per operation): parse wall .223 -> .632, CPU .223 -> .291; sort wall .550 -> 1.568, CPU .550 -> .726; join wall .371 -> 1.062, CPU .371 -> .495. Involuntary switches rise from .72 -> 17.12 for sort and .44 -> 11.45 for join. The penalty is distributed across phases, not confined to parsing. Under preload, sort CPU still rises .571 -> .752 and join .377 -> .584. Allocation/page-touch/cache/NUMA effects are plausible contributors to CPU-cost inflation, but this experiment cannot separate them. Minor faults describe page mapping/allocation activity, not cache misses or physical disk reads. Cgroup memory high-water samples averaged about 30–39 GiB for K20/K48, far below the 110 GiB limit; resident capacity and bandwidth contention are different questions.
+
+### Session policy boundary
+
+Calibration selected N32 from N24/32/48. Test rates 3.955 and 6.263 req/s were conservatively derived from finite-run completion rates including startup/drain; they are not measured saturation capacities. Each cell lasts roughly four minutes of offered arrivals, three matched seeds. At 3.955/s all policies have p95 around 3.56–3.63 s. At 6.263/s:
+
+| Policy | Seed40 p95 s | Seed41 | Seed42 |
+|---|---:|---:|---:|
+| N48 K48 | 6.305 | 3.829 | 4.237 |
+| N48 K20 | 5.330 | 3.811 | 4.113 |
+| N32 K32 | 4.784 | 3.811 | 3.896 |
+
+K20 improves over N48 K48 by 15.5%, 0.46%, and 2.92%, but tuned N-only is as good or better in every paired seed. This round does not establish a unique N+K advantage over tuned N-only. Benefits depend on operating point and burst-induced concurrent CPU demand; prior overloaded-run evidence must retain its overload qualification. No steady-state claim is made from these finite traces.
+
+### Fixed inference / CPU placement
+
+The inference-only calibration accepted CPUs0–3: p95 .362 s vs unrestricted .364 s. Tools use 20 physical CPUs on the same NUMA node, either overlapping0–19 or separate4–23; shared cgroup quota remains. Three repeats, 120 fixed inference arrivals at 1/s each. Mean run p95: alone .3613 s, overlap K20 .3586, separate K20 .3624, overlap K48 .3582, separate K48 .3621. No meaningful improvement from separate placement appears. This low-rate short-output trace does not support inference CPU protection as the main explanation, and does not rule it out at higher inference demand. Placement constrains tools to 20 CPUs, so these cells do not reproduce the unrestricted K48 quota experiment exactly.
+
+### Final interpretation and limits
+
+The supported story is two components: excessive runnable tool concurrency creates quota/scheduling delay and raises CPU service cost. Sorting/joining remain affected after parsing is removed. K can improve useful CPU throughput by reducing this excessive concurrency, while the value over a global N cap depends on workload balance and load. Cache misses, DRAM bandwidth saturation, and NUMA traffic remain unmeasured; hardware counters unavailable and schedstats disabled. Do not infer zero scheduler wait from exposed zero counters. A specific memory-hierarchy mechanism cannot be claimed. These results narrow the project claims and provide negative controls; a further broad sweep is not required to present the current evidence.
+
+Pending control: the measured N32/K32 versus N48/K20 comparison changes both caps. It ranks those configurations but does not isolate the effect of N. A fixed-K comparison N32/K32 versus N48/K32 is required before attributing any difference to session concurrency. Final controlled runs will also report actual cap binding and stage decomposition.

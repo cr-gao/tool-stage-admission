@@ -29,11 +29,11 @@ def light_sampler(out,stop):
             for name in ['cpu.stat','cpu.pressure','memory.current','memory.events','memory.pressure','io.pressure']:
                 try:row['cgroup'][name]=Path('/sys/fs/cgroup',name).read_text()
                 except OSError:row['cgroup'][name]=None
-            for pid in inference|set(ACTIVE_PIDS)|{os.getpid()}:
+            for pid in inference|{os.getpid()}:
                 row['processes'].append({'pid':pid,'role':'inference' if pid in inference else 'driver' if pid==os.getpid() else 'tool',
                                          'stat':read_proc(pid,'stat'),'main_thread_schedstat':read_proc(pid,'schedstat')})
             row['collection_s']=time.monotonic()-start
-            stream.write(json.dumps(row)+'\n');stop.wait(max(0,.1-row['collection_s']))
+            stream.write(json.dumps(row)+'\n');stop.wait(max(0,.5-row['collection_s']))
 
 
 def score(task,answer):
@@ -83,7 +83,7 @@ async def session(task,rid,client,limiter,a,replay=None):
         else:shutil.copyfile(src,inputs/name)
         (inputs/name).chmod(0o444)
     inputs.chmod(0o555)
-    env={k:os.environ[k] for k in ['PATH','LD_LIBRARY_PATH'] if k in os.environ}
+    env={k:os.environ[k] for k in ['PATH','LD_LIBRARY_PATH','TOOL_CPU_SET','PHASE_TIMING'] if k in os.environ}
     env.update(HOME=str(work),TMPDIR=str(work),OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1')
     proc=None;monitor=None;stop=asyncio.Event()
     try:

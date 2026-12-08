@@ -28,6 +28,11 @@ def validate(code):
 
 def main():
     import resource
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from payment_phases import Phases, execute
+    worker_boot=time.monotonic()
+    if os.environ.get("TOOL_CPU_SET"):
+        os.sched_setaffinity(0,{int(x) for x in os.environ["TOOL_CPU_SET"].split(",")})
     import numpy as np
     import pandas as pd
     import scipy.stats
@@ -71,7 +76,8 @@ def main():
         memory_sample()
         threading.Thread(target=memory_sampler,daemon=True).start()
     if hasattr(pd.options.mode,'max_threads'):pd.options.mode.max_threads=1
-    cache={};reads=[]
+    cache={};reads=[];phase_metrics=Phases(os.environ.get('PHASE_TIMING','1')=='1')
+    def payment_stage(index):return execute(root/'payments.csv',int(index),phase_metrics)
     def path(name):
         p=(root/name).resolve()
         if p.parent!=root or not p.is_file():raise ValueError('Only listed benchmark files allowed')
@@ -87,11 +93,11 @@ def main():
         return result
     def read_text(name,start=0,limit=12000):return path(name).read_text()[max(0,int(start)):max(0,int(start))+min(20000,int(limit))]
     def read_json(name):return json.loads(path(name).read_text())
-    env={'pd':pd,'np':np,'read_table':read_table,'read_text':read_text,'read_json':read_json}
-    print(json.dumps({'ready':True,'pid':os.getpid(),'pandas':pd.__version__}),flush=True)
+    env={'pd':pd,'np':np,'read_table':read_table,'read_text':read_text,'read_json':read_json,'payment_stage':payment_stage}
+    print(json.dumps({'ready':True,'pid':os.getpid(),'pandas':pd.__version__,'startup_s':time.monotonic()-worker_boot,'affinity':sorted(os.sched_getaffinity(0))}),flush=True)
     for line in sys.stdin:
         phase['value']='tool'
-        request=json.loads(line);reads.clear();start=time.monotonic();cpu=time.process_time()
+        request=json.loads(line);reads.clear();phase_metrics.rows.clear();start=time.monotonic();cpu=time.process_time()
         before=resource.getrusage(resource.RUSAGE_SELF);output=io.StringIO();error=None
         try:
             tree=validate(request['code'])
@@ -109,7 +115,7 @@ def main():
               'start_mono_s':start,'end_mono_s':time.monotonic(),'cpu_s':time.process_time()-cpu,
               'maxrss_kib':after.ru_maxrss,'minor_faults':after.ru_minflt-before.ru_minflt,'major_faults':after.ru_majflt-before.ru_majflt,
               'involuntary_switches':after.ru_nivcsw-before.ru_nivcsw,'reads':list(reads),
-              'cache_bytes':sum(int(x.memory_usage(deep=True).sum()) for x in cache.values())}),flush=True)
+              'phases':list(phase_metrics.rows),'cache_bytes':sum(int(x.memory_usage(deep=True).sum()) for x in cache.values())}),flush=True)
 
 
 if __name__=='__main__':main()
