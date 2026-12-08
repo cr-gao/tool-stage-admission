@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/cr-gao/tool-stage-admission",
+  "branch": "research/hardware-contention",
+  "commit": "7b767fc",
+  "note": "Executed file hashes are in executed-source-sha256.json. Commit adds post-run packaging, analysis and launcher cleanup; it is not falsely labeled as the pre-run Git HEAD."
+}

@@ -1,0 +1,260 @@
+{
+  "prior": {
+    "candidates": [
+      {
+        "scale": 16,
+        "rows": 2211776,
+        "cpu_s": 1.2958550063333334,
+        "peak_worker_mib": 580.19140625,
+        "summary": {
+          "n": 3,
+          "correct": 3,
+          "errors": 0,
+          "span_s": 7.873147854581475,
+          "p50_s": 5.224973424587561,
+          "p95_s": 7.562271027806728,
+          "mean_session_s": 2.596693344414234,
+          "mean_tool_cpu_s": 1.2958550063333334,
+          "mean_tool_wall_s": 1.295885003482302,
+          "mean_tool_calls": 2.0,
+          "config": {
+            "data": "/root/autodl-tmp/hardware-investigation/heavy_inputs/heavy_workflow_20261208_065600/16",
+            "out": "/root/autodl-tmp/hardware-investigation/runs/heavy_workflow_20261208_065600/size_16",
+            "split": "all",
+            "ids": "",
+            "mode": "reload",
+            "requests": 3,
+            "rate": 100.0,
+            "n_cap": 1,
+            "k": 1,
+            "seed": 0,
+            "profile": true,
+            "replay": null
+          }
+        }
+      }
+    ],
+    "selected": {
+      "scale": 16,
+      "rows": 2211776,
+      "cpu_s": 1.2958550063333334,
+      "peak_worker_mib": 580.19140625,
+      "summary": {
+        "n": 3,
+        "correct": 3,
+        "errors": 0,
+        "span_s": 7.873147854581475,
+        "p50_s": 5.224973424587561,
+        "p95_s": 7.562271027806728,
+        "mean_session_s": 2.596693344414234,
+        "mean_tool_cpu_s": 1.2958550063333334,
+        "mean_tool_wall_s": 1.295885003482302,
+        "mean_tool_calls": 2.0,
+        "config": {
+          "data": "/root/autodl-tmp/hardware-investigation/heavy_inputs/heavy_workflow_20261208_065600/16",
+          "out": "/root/autodl-tmp/hardware-investigation/runs/heavy_workflow_20261208_065600/size_16",
+          "split": "all",
+          "ids": "",
+          "mode": "reload",
+          "requests": 3,
+          "rate": 100.0,
+          "n_cap": 1,
+          "k": 1,
+          "seed": 0,
+          "profile": true,
+          "replay": null
+        }
+      }
+    },
+    "n": 48,
+    "caps": [
+      8,
+      20,
+      48
+    ],
+    "rates": [
+      10.186324809092536,
+      16
+    ],
+    "cpu_quota": 22.0,
+    "source_sha256": "5fbb26210a45427d7a6560cfab3a362a08e4067f27cd03695f211a51c47ffc25",
+    "interpretation": "Scaled repeated public rows; fixed validated tools interleaved with two real LLM calls. Warm shared immutable input files. Not autonomous agent accuracy.",
+    "selection": "First of scales 16/64/128 with >=1 isolated tool CPU second and memory-safe N>=32; do not select on K effect.",
+    "caveat": "Profiler enabled consistently; overhead not separately isolated. Full PMU cache/DRAM counters unavailable."
+  },
+  "source_round": "/root/autodl-tmp/hardware-investigation/runs/heavy_workflow_20261208_065600",
+  "n": 48,
+  "plan": [
+    {
+      "tag": "warmup",
+      "k": 20,
+      "rate": 16,
+      "requests": 96,
+      "seed": 9,
+      "profile": false
+    },
+    {
+      "tag": "confirm_high_s10_K20",
+      "k": 20,
+      "rate": 16,
+      "requests": 4800,
+      "seed": 10,
+      "profile": true
+    },
+    {
+      "tag": "confirm_high_s10_K48",
+      "k": 48,
+      "rate": 16,
+      "requests": 4800,
+      "seed": 10,
+      "profile": true
+    },
+    {
+      "tag": "confirm_high_s11_K48",
+      "k": 48,
+      "rate": 16,
+      "requests": 4800,
+      "seed": 11,
+      "profile": true
+    },
+    {
+      "tag": "confirm_high_s11_K20",
+      "k": 20,
+      "rate": 16,
+      "requests": 4800,
+      "seed": 11,
+      "profile": true
+    },
+    {
+      "tag": "confirm_high_s12_K20",
+      "k": 20,
+      "rate": 16,
+      "requests": 4800,
+      "seed": 12,
+      "profile": true
+    },
+    {
+      "tag": "confirm_high_s12_K48",
+      "k": 48,
+      "rate": 16,
+      "requests": 4800,
+      "seed": 12,
+      "profile": true
+    },
+    {
+      "tag": "confirm_high_s13_K48",
+      "k": 48,
+      "rate": 16,
+      "requests": 4800,
+      "seed": 13,
+      "profile": true
+    },
+    {
+      "tag": "confirm_high_s13_K20",
+      "k": 20,
+      "rate": 16,
+      "requests": 4800,
+      "seed": 13,
+      "profile": true
+    },
+    {
+      "tag": "confirm_high_s14_K20",
+      "k": 20,
+      "rate": 16,
+      "requests": 4800,
+      "seed": 14,
+      "profile": true
+    },
+    {
+      "tag": "confirm_high_s14_K48",
+      "k": 48,
+      "rate": 16,
+      "requests": 4800,
+      "seed": 14,
+      "profile": true
+    },
+    {
+      "tag": "confirm_high_s15_K48",
+      "k": 48,
+      "rate": 16,
+      "requests": 4800,
+      "seed": 15,
+      "profile": true
+    },
+    {
+      "tag": "confirm_high_s15_K20",
+      "k": 20,
+      "rate": 16,
+      "requests": 4800,
+      "seed": 15,
+      "profile": true
+    },
+    {
+      "tag": "confirm_low_s16_K20",
+      "k": 20,
+      "rate": 10.186324809092536,
+      "requests": 3000,
+      "seed": 16,
+      "profile": true
+    },
+    {
+      "tag": "confirm_low_s16_K48",
+      "k": 48,
+      "rate": 10.186324809092536,
+      "requests": 3000,
+      "seed": 16,
+      "profile": true
+    },
+    {
+      "tag": "confirm_low_s17_K48",
+      "k": 48,
+      "rate": 10.186324809092536,
+      "requests": 3000,
+      "seed": 17,
+      "profile": true
+    },
+    {
+      "tag": "confirm_low_s17_K20",
+      "k": 20,
+      "rate": 10.186324809092536,
+      "requests": 3000,
+      "seed": 17,
+      "profile": true
+    },
+    {
+      "tag": "confirm_low_s18_K20",
+      "k": 20,
+      "rate": 10.186324809092536,
+      "requests": 3000,
+      "seed": 18,
+      "profile": true
+    },
+    {
+      "tag": "confirm_low_s18_K48",
+      "k": 48,
+      "rate": 10.186324809092536,
+      "requests": 3000,
+      "seed": 18,
+      "profile": true
+    },
+    {
+      "tag": "confirm_unprofiled_s19_K48",
+      "k": 48,
+      "rate": 16,
+      "requests": 4800,
+      "seed": 19,
+      "profile": false
+    },
+    {
+      "tag": "confirm_unprofiled_s19_K20",
+      "k": 20,
+      "rate": 16,
+      "requests": 4800,
+      "seed": 19,
+      "profile": false
+    }
+  ],
+  "analysis": "Pair by seed. Report all-request latency and fixed scheduled-arrival windows 30-270 seconds separately; include queue-growth and drain time, not just aggregate throughput.",
+  "publish_gate": "All tool outputs correct, zero session errors; K20 improves high-load p95 in >=5/6 profiled pairs with median improvement >=5%, median batch goodput loss <=2%; unprofiled pair must agree in direction. Low-load control reported regardless of outcome.",
+  "interpretation": "Confirmation of frozen scaled payments workflow, not autonomous-agent accuracy. No further size/cap selection."
+}

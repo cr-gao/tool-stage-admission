@@ -1,0 +1,26 @@
+{
+  "n": 4800,
+  "correct": 4800,
+  "errors": 0,
+  "span_s": 550.1956386249512,
+  "p50_s": 125.81881290081918,
+  "p95_s": 234.4511282616439,
+  "mean_session_s": 5.405763020168136,
+  "mean_tool_cpu_s": 1.7363449806366669,
+  "mean_tool_wall_s": 2.2545256886673934,
+  "mean_tool_calls": 2.0,
+  "config": {
+    "data": "/root/autodl-tmp/hardware-investigation/heavy_inputs/heavy_workflow_20261208_065600/16",
+    "out": "/root/autodl-tmp/hardware-investigation/runs/heavy_workflow_20261208_070559/confirm_high_s12_K20",
+    "split": "all",
+    "ids": "",
+    "mode": "reload",
+    "requests": 4800,
+    "rate": 16.0,
+    "n_cap": 48,
+    "k": 20,
+    "seed": 12,
+    "profile": true,
+    "replay": null
+  }
+}

@@ -1,0 +1,3 @@
+
+# Preserve byte-level hashes of the compact confirmation payload.
+runs/heavy_confirmation_20261208/** -text
