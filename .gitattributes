@@ -1,3 +1,6 @@
 
 # Preserve byte-level hashes of the compact confirmation payload.
 runs/heavy_confirmation_20261208/** -text
+
+# Preserve byte-level hashes for mixed mechanism-characterization exports.
+runs/final_20261209_041345/** -text

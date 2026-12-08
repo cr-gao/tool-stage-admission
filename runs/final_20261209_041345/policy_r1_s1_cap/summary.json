@@ -1,0 +1,26 @@
+{
+  "n": 1503,
+  "correct": 1503,
+  "errors": 0,
+  "span_s": 245.83612346975133,
+  "p50_s": 3.5530968444115825,
+  "p95_s": 3.811418136792275,
+  "mean_session_s": 3.581647532674808,
+  "mean_tool_cpu_s": 1.7755248671383899,
+  "mean_tool_wall_s": 1.784126920606978,
+  "mean_tool_calls": 2.0,
+  "config": {
+    "data": "/root/autodl-tmp/hardware-investigation/final_inputs",
+    "out": "/root/autodl-tmp/hardware-investigation/runs/final_20261209_041345/policy_r1_s1_cap",
+    "split": "all",
+    "ids": "",
+    "mode": "reload",
+    "requests": 1503,
+    "rate": 6.262663915697716,
+    "n_cap": 48,
+    "k": 20,
+    "seed": 41,
+    "profile": true,
+    "replay": null
+  }
+}

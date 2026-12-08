@@ -1,0 +1,12 @@
+{
+  "n": 568,
+  "correct": 568,
+  "span_s": 46.751877227798104,
+  "ops_s": 12.14924477219225,
+  "mode": "preload",
+  "k": 48,
+  "phases": true,
+  "setup_outside_timing": true,
+  "preloaded_worker_count": 48,
+  "interpretation": "Closed-loop persistent-worker diagnostic; not session latency or end-to-end preload speedup."
+}

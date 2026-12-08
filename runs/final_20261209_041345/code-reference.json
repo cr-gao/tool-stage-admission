@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/cr-gao/tool-stage-admission",
+  "branch": "research/hardware-contention",
+  "experiment_commit": "8f3bda7",
+  "export_analysis_commit": "01950c9",
+  "note": "Exact executed source hashes recorded separately; post-run commits are not labeled as pre-run HEAD."
+}

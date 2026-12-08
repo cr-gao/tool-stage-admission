@@ -1,0 +1,13 @@
+{
+  "dataset": "adyen/DABstep",
+  "revision": "50d94eb1ae2e7ee5fe15fd58f417b5d996cec48d",
+  "license": "CC BY 4.0",
+  "files": [
+    {
+      "url": "https://huggingface.co/datasets/adyen/DABstep/resolve/50d94eb1ae2e7ee5fe15fd58f417b5d996cec48d/data/context/payments.csv",
+      "path": "inputs/dab/payments.csv",
+      "sha256": "5fbb26210a45427d7a6560cfab3a362a08e4067f27cd03695f211a51c47ffc25",
+      "bytes": 23581339
+    }
+  ]
+}

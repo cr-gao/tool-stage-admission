@@ -1,0 +1,45 @@
+{
+  "note": "Post-run description reconstructed from executed runner and per-cell configs; not a pre-run frozen protocol.",
+  "runner": "experiments/run_final_round.py",
+  "phases": {
+    "modes": [
+      "reload",
+      "preload"
+    ],
+    "k": [
+      1,
+      20,
+      48
+    ],
+    "repeats": 3,
+    "duration_s": 45
+  },
+  "policy": {
+    "configs": [
+      [
+        48,
+        48
+      ],
+      [
+        48,
+        20
+      ],
+      [
+        32,
+        32
+      ]
+    ],
+    "rates_source": "policy.json",
+    "seeds": [
+      40,
+      41,
+      42
+    ]
+  },
+  "placement": {
+    "fixed_rate": 1,
+    "requests": 120,
+    "repeats": 3
+  },
+  "correctness": "Deterministic tool outputs only; LLM prose ungraded."
+}

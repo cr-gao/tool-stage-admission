@@ -1,0 +1,26 @@
+{
+  "n": 480,
+  "correct": 480,
+  "errors": 0,
+  "span_s": 72.81246545212343,
+  "p50_s": 18.340280653969298,
+  "p95_s": 31.96449513530308,
+  "mean_session_s": 3.5225504580914277,
+  "mean_tool_cpu_s": 1.736891059175,
+  "mean_tool_wall_s": 1.7337461236427771,
+  "mean_tool_calls": 2.0,
+  "config": {
+    "data": "/root/autodl-tmp/hardware-investigation/final_inputs",
+    "out": "/root/autodl-tmp/hardware-investigation/runs/final_20261209_041345/cal_N24",
+    "split": "all",
+    "ids": "",
+    "mode": "reload",
+    "requests": 480,
+    "rate": 12.0,
+    "n_cap": 24,
+    "k": 24,
+    "seed": 31,
+    "profile": true,
+    "replay": null
+  }
+}

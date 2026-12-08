@@ -30,3 +30,15 @@ are included. Cgroup traces retain ~1 Hz samples and both endpoints; complete
 process traces and model/tool transcripts remain on AutoDL. Previously discarded
 small-data agent pilots are not published here. No code history is merged into
 this orphan results branch.
+
+
+## Phase, preload and inference-placement characterization (2026-12-08)
+
+[`runs/final_20261209_041345/`](runs/final_20261209_041345/) contains all 64 completed cells, with per-cell summaries, compact session/phase measurements and cgroup traces. [`figures/final_20261209_041345/`](figures/final_20261209_041345/) contains the phase-cost, paired-policy and placement plots plus summary.csv. No monolithic tar archive is required.
+
+Preload retains the high-concurrency CPU penalty; fixed low-rate inference placement shows no improvement. Current policy results do not establish an advantage over tuned N-only; the fixed-K N48/K32 comparison is pending. See the run README for interpretation and provenance limits.
+
+Recompute with [research/hardware-contention at 01950c9](https://github.com/cr-gao/tool-stage-admission/tree/01950c9):
+```sh
+python -m experiments.analyze_final_round --input runs/final_20261209_041345 --out figures/final_20261209_041345
+```

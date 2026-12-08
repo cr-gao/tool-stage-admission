@@ -1,0 +1,10 @@
+{
+  "n": 120,
+  "p50_s": 0.34946216689422727,
+  "p95_s": 0.36172014381736517,
+  "ttft_median_s": 0.025471301982179284,
+  "tool_k": 0,
+  "tool_cpus": "",
+  "rate": 1,
+  "trace_policy": "Fixed requests/offsets; actual outputs and tokens recorded."
+}
