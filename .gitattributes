@@ -1,0 +1,2 @@
+# Linux experiment launchers must survive Windows checkouts unchanged.
+*.sh text eol=lf

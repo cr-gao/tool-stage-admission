@@ -233,3 +233,6 @@ xxhash==4.1.0
 yarl==1.25.1
 z3-solver==4.15.4.0
 zstandard==0.26.0
+
+# Persistent data-analysis worker (used by the heavy workflow).
+scipy==1.16.3

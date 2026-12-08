@@ -28,9 +28,11 @@ try {
         Write-Host $taskMessage
         $taskIcon.ShowBalloonTip(10000, 'Hardware experiments finished', "$taskMessage`nReturn to Codex to continue.", [System.Windows.Forms.ToolTipIcon]::Info)
         [System.Media.SystemSounds]::Asterisk.Play()
+      } elseif ($taskState.stage -in @('real_environment_setup', 'real_analysis_dependencies', 'real_model_verification', 'real_unit_tests', 'real_worker_validation', 'real_model_start', 'real_context_validation')) {
+        Write-Progress -Activity 'Hardware experiments' -Status "Setup: $($taskState.stage); experiments have not started" -PercentComplete -1
       } elseif ($taskState.total -gt 0) {
         $taskPercent = [Math]::Min(99, [Math]::Floor(100 * $taskState.completed / $taskState.total))
-        Write-Progress -Activity 'Hardware experiments' -Status "$taskPercent% overall ($($taskState.completed)/$($taskState.total) jobs); running" -PercentComplete $taskPercent
+        Write-Progress -Activity 'Hardware experiments' -Status "$taskPercent% overall ($($taskState.completed)/$($taskState.total) jobs); $($taskState.stage)" -PercentComplete $taskPercent
       } else {
         Write-Progress -Activity 'Hardware experiments' -Status 'Preparing / running' -PercentComplete -1
       }

@@ -132,3 +132,62 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\experiments\watch_hardware
 The listener targets the current AutoDL endpoint/base directory. Enter the SSH
 password interactively, keep the window awake, and return after its notification.
 It cannot invoke Codex automatically; closing it does not stop remote jobs.
+
+
+## Controlled heavy-workflow confirmation
+
+The retained December workflow uses scaled public payments rows and fixed,
+validated Python operations, with two real LLM interpretation calls per session.
+It is not autonomous-agent benchmark accuracy. The long runs measure overload
+and queue growth; see `docs/EXPERIMENT_LOG.md` for paired findings and limitations.
+
+Prepare the pinned environment above (including scipy), an RTX-compatible GPU,
+and a local Qwen3-8B model. Place the model file-hash manifest from the results
+payload at `$BASE/artifacts/model-revision.json`; the launcher verifies every
+listed model file and fails if hashes differ. The metadata identifies the exact
+model source/file revisions. No model weights or benchmark inputs are committed.
+The per-session worker requires Linux root to enter chroot and immediately drop
+UID/GID; the AST checks are not a secure sandbox for hostile arbitrary programs.
+Run this only in the isolated experiment container. It uses read-only shared input
+hardlinks and never drops host caches.
+
+```bash
+export BASE=/root/autodl-tmp/hardware-investigation
+cd "$BASE/repo"
+"$BASE/venv/bin/python" -m experiments.prepare_heavy_inputs "$BASE/real_tasks"
+# Initial size calibration and short paired sweep; requires GPU mode.
+nohup bash experiments/start_heavy_round.sh > "$BASE/logs/heavy-supervisor.log" 2>&1 < /dev/null &
+# After that run completes, freeze its chosen data and settings for confirmation:
+export CONFIRM_FROM="$BASE/runs/heavy_workflow_<completed-pilot-timestamp>"
+nohup bash experiments/start_heavy_round.sh > "$BASE/logs/heavy-confirmation-supervisor.log" 2>&1 < /dev/null &
+```
+
+Use an existing pinned `real_tasks` directory instead of downloading over it.
+Create `$BASE/logs` before shell redirection on a fresh machine. Do not run both
+launches together. The launcher starts/stops its own model service; it never
+changes the rental mode or provisions a GPU. The confirmation writes a new run
+directory and a frozen plan before execution. It performs 21 stages: warmup,
+six five-minute high-load pairs, three lower-load pairs and one unprofiled pair.
+Its gate requires correct tool-output invariants, no session/tool errors, at least
+five of six high-load p95 improvements, median improvement >=5%, median completion
+rate regression <=2%, and an unprofiled improvement. The six-run statistics are
+exploratory paired-run evidence, not independent per-request inference.
+
+Results extraction works in CPU-only mode and imports no torch/vLLM:
+
+```bash
+python -m experiments.export_heavy_round "$BASE/runs/<completed-confirmation>" "$BASE/artifacts/<new-compact-directory>"
+# On a local machine with numpy/pandas/matplotlib, after copying the export:
+python -m experiments.analyze_heavy_confirmation <compact-directory> --figures <figure-directory>
+```
+
+Keep the executed environment/model metadata beside the export. The compact
+export keeps per-session scalar records and ~1 Hz cgroup samples, including both
+endpoints; full prompts and high-rate process records remain on the experiment
+host. `analysis.json` and the PNG/PDF figure are derived locally. CPU time and wall
+time overlap and must not be added; PSI and throttled-period percentages also
+have different denominators. Current listener endpoint:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\experiments\watch_hardware.ps1 -Port 53717
+```
