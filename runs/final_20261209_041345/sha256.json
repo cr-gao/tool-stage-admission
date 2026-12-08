@@ -1,0 +1,14 @@
+{
+  "hardware.txt": "090a046d2dc098ef49cea3b076cc5fa62359663ead798dfe92827b9b3fc8f26b",
+  "manifest.json": "fb8dbd0a1d39ea401f148a1fc9b005acfba8d316e2818d295d9b649df1234c13",
+  "measurements.tar.gz": "8c32a5f7e0d10e755d290446b22eb9e3934e3f7a4e1d829782870645107575dc",
+  "overhead.json": "4b7f209a456d3e2f94069885e98306c8d3c5b3be9611e0d0fb3cf59f3c7fcd91",
+  "placement.json": "56ffb98ad3caa56c05c1b571627af7e800f9512e7aa068de31aeb3dc5b410a5b",
+  "policy.json": "be7963e78c051ff865391c1e1173b573881771370901d3a461c9879e09371805",
+  "README.md": "d45162edd19e3874a74ce70406ffe21fdcbf4f6e7bf98070550e9f33aad52aeb",
+  "status.json": "fe59c49cad892e0351a3e923a2957bf36bf860f506153cc62165d34d28fa5192",
+  "analysis/analysis.json": "ce9db4ad41d8972338f56e110d37f4e5a3a85e5f2b2356207c6452a47a49ffbc",
+  "analysis/phase_cost.png": "68d06a0837e1e06f30033b1c5c73d80eb187c47c0cb2a2d0d9967db732b6ed07",
+  "analysis/placement.png": "25ccb48f5f3d5128e625af01d7a4258d03f41bf5a35efceb40e8490914ade64e",
+  "analysis/policy.png": "18c069974afe2d4d06137ff16101a05329f001158d37c753d4e97584e984d1d7"
+}

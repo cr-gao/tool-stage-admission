@@ -1,0 +1,44 @@
+{
+  "source_sha256": "5fbb26210a45427d7a6560cfab3a362a08e4067f27cd03695f211a51c47ffc25",
+  "scale": 16,
+  "reference": [
+    {
+      "rows": 2211776,
+      "groups": 5,
+      "sum_cents": 20315675936,
+      "sorted": true
+    },
+    {
+      "joined_rows": 2211776,
+      "count_checksum": 1269676638720,
+      "sum_cents": 20315675936,
+      "weighted_mean_cents": 20315675936
+    }
+  ],
+  "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+  "code_sha256": {
+    "download_model.py": "aac7ed3e0315446d36765350d65f5620122471770147a6be98e3b87431176b51",
+    "analyze_cpu_round.py": "4d02cacf251fde817dfe7eaae7eacdfec861dd13bd66aaa7ce74e8840f4070c6",
+    "analyze_heavy_confirmation.py": "676d8d3f4e910e8491a0a6f556a9160cd37d64ec6c5e7c2d51c25807dbae437c",
+    "analyze_mixed_round.py": "2124cddacbdc2c62e249c8bd19049760a3264877c4248adde0db86d1f3464f6d",
+    "benchmark_parser.py": "573640cf8b8381635e83d79f1578518552ae01bcaca1d2edb66429de1e851462",
+    "capture_resources.py": "78d52c33a4752e66b81184d79f84d619f2f763ef0fff38144d95ce58ea490461",
+    "context_budget.py": "d62a1298b0842c8f7ced9e5353ad1b6c0270537f36d88445298ee2c77060e95d",
+    "cpu_characterization.py": "8428a15bfefa1ee5d98f1b6c31464ea2010f1422050ad2458952a63d69368e15",
+    "export_heavy_round.py": "b19ca63521ef296800f9795a014a6c5650108369c1a3836917facc176e938353",
+    "fixed_inference.py": "08b3d57e35933b74512e145e5557159060840ea670f63a3bfa03a9e03f28a0d8",
+    "hardware_probe.py": "3fdb0c560a7a0c86eb5eed35febef080fa33b3ac04c466baa2bc2f8d8ba89ae0",
+    "mixed_workload.py": "8bb63331d6d5c94d900623fc519b096f59464f2ed670fefd6b25515f65da2f4a",
+    "payment_phases.py": "1e5135f0a6f10327ff981ef8ffae6bb1f7be529fe5cc73167beff22f35ef4899",
+    "prepare_heavy_inputs.py": "4bf8d0ffb78f93996a2c5486e50e928ca951492bd8e6847b65f9199dc5431c45",
+    "real_sessions.py": "91db74ceb62ae6bcb8bb2060381e85e19357546fcf371d52a6441c75f5a4c68c",
+    "run_cpu_round.py": "70010f43dcb0513695975645f73312808e2ae989db9580475ea192a591702fb9",
+    "run_heavy_round.py": "6d2a0aa6a1aae2f5d3af63ffb5fb88cdbbb0a1fba27b295aee3b461153d54eb7",
+    "session_worker.py": "0db8cd16c78460698e7c32c9d74639d18db24c99d45d56fd7e6ef7a2cb60c834",
+    "stream_status.py": "018eb5dff2e842226bbfd2190dab03ec1296df2747aed1a9587ebf673f32d440",
+    "summarize_hardware.py": "e97af21efc4ec7bde095b3c1381b7dd6f61f92e49cf96e490dc079626c855d13",
+    "phase_diagnostic.py": "c942f2b5be9428fbfe0942b0c0aa0ee7012a9a00e1e4854482c156b27c09271a",
+    "run_final_round.py": "74e615f313706ebdc5f9967764fd076c9e6ba0a58a42357c3d396dfb42ef25a3",
+    "worker_smoke.py": "446f57f4742b789319f5a3d9627c20a28bff69184f21ba5e250bb719d1eaf166"
+  }
+}
