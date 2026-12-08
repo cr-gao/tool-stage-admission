@@ -3,15 +3,207 @@
 This is the single maintained hardware-investigation record. Reproduction commands
 are in the root README. New code belongs on main; raw data, environment records,
 figures and summaries belong on results. The December results links below target
-that branch but are **pending publication**. Code and this log are committed
-separately from the prepared results payload; no push is included.
-Local prepared payload: `runs/results_export_20261207/`.
+that branch are separate from code history. The earlier reproduction/mixed
+results were published as `177812d`; CPU round 1 adds compact derived evidence,
+not the full remote JSONL archive. Code remains on `research/hardware-contention`.
+
+## Next round: real multi-step LLM sessions, with targeted attribution
+
+This supersedes the large synthetic sweep proposed below. Status: design only;
+no new jobs launched. Round 1 established a useful negative memory-capacity
+result and native-thread interaction, but a broad saturation sweep mostly
+reconfirmed the known quota boundary. The next round must explain a new
+application behavior rather than produce another concurrency curve.
+
+**Primary questions:** Does tool admission help real multi-step sessions after
+N is tuned? Does retaining data between LLM turns trade repeated CPU work for
+resident memory? Does K protect inference-support CPU time, or mainly change
+the arrival/batching pattern of later LLM calls?
+
+### Workload and execution
+
+Start with 12 version-pinned public data-analysis tasks: six from
+[DABstep](https://huggingface.co/blog/dabstep) and six from
+[InfiAgent-DABench](https://arxiv.org/abs/2401.05507). Select by operation/data
+structure (filter/aggregate, join, multi-file/document interpretation), before
+observing cap benefit. Keep original input sizes. Reserve four tasks for setup
+and calibration and eight for evaluation. This is a small case study, not a
+benchmark-wide accuracy claim. Report every selected task and any unsupported
+dependency; do not silently discard failures or inflate data to force contention.
+
+Serve the pinned Qwen3-8B locally through vLLM. Let the agent choose real Python
+or SQL tool calls and consume returned results over successive turns. Allow at
+most eight tool calls and a fixed per-session token/time budget; record actual
+turn counts and failures. Do not force unnecessary calls to manufacture long
+sessions. A deterministic 1/3/6-tool-call workflow is an optional, explicitly
+controlled companion, not the real-agent result. If the model cannot solve the
+calibration tasks reliably, report that and separate trace replay from live
+accuracy instead of interpreting failed short sessions as fast successes.
+
+Use per-session workspaces and isolated state. A session owner routes calls to
+the same process; K is a separate semaphore acquired only during tool execution.
+Do not hold K while waiting for LLM output. Limit active sessions with N and
+release retained state on completion/timeout. Avoid a single global dataframe:
+it would hide the memory cost and incorrectly share state between users.
+
+### Small comparisons, each with a specific purpose
+
+1. **Calibration and instrumentation:** twelve isolated task executions, then
+   four calibration tasks to select two offered rates (below the observed knee
+   and near it), N from 8/16/32 with K nonbinding, and one lower K candidate from
+   measured CPU demand. Freeze these settings before evaluation. Validate cheap
+   profiling on/off on two representative conditions, three pairs each. Do not
+   repeat the full microbenchmark sweep.
+2. **Real-agent comparison:** fixed N, nonbinding K versus calibrated lower K,
+   two rates and three arrival seeds: 12 runs. Each run offers 24 sessions
+   (three copies of each held-out task) with a fixed task/arrival sequence for
+   its K pair. Run 288 sessions total. Default parser threading is pinned and
+   reported. Compare correctness/SLO goodput, per-session and per-turn latency,
+   retries, tokens, K/N waits and queue growth. With 24 sessions/run, p95 is
+   descriptive; do not headline p99 or treat individual calls as replicates.
+3. **State-lifetime mechanism:** take six validated multi-turn traces from
+   calibration and hold code/results and model prompts fixed. Compare reloading
+   named input tables for every call versus caching those same tables per session;
+   all other state semantics remain identical. Use two rates, three seeds:
+   12 short replay runs, with four trace repetitions per run. Report parsing
+   CPU saved versus PSS peak and GiB-seconds retained during LLM waits. Verify
+   answers and tool outputs match. Never evict arbitrary intermediate variables
+   or re-execute side effects. This tests memory occupancy, not an OOM claim.
+4. **Inference interference:** one fixed model-request trace, inference-only
+   versus independent concurrent replay of the selected tool trace at two K
+   settings, three repetitions: nine short runs. Keep offered model arrivals,
+   messages, decoding budget and cache policy fixed. Record achieved batching
+   and tokens because fixed arrivals do not guarantee fixed execution batches.
+   Only add a native-thread 1/default pair if the observed tools actually use
+   parallel native code and the first comparisons expose interference.
+
+This is 12 primary agent runs and 21 focused replay runs, plus small calibration
+and overhead checks. Estimate runtime from actual calibration session lengths;
+use a six-hour hard batch budget and bounded drains, saving incomplete conditions
+explicitly rather than silently dropping them. Submit in separate stages with
+one aggregate listener and a final success/failure notification.
+
+### Characterization tied to session phases
+
+Capture timestamped LLM requests/responses (TTFT when streaming is available,
+otherwise call wall time), input/output token counts, tool source/arguments,
+answers, process CPU/wall time, and parse/compute phase timings. Track executor,
+vLLM engine/frontend, and load-generator processes separately using PID start
+times. Use cgroup CPU/pressure samples at 100 ms and a fixed small set of
+long-lived thread schedstat counters at 200 ms; discover thread IDs slowly.
+Remove full status/numa_maps/smaps scans from the fast path. Sample per-session
+PSS every 2-5 seconds and at phase boundaries where affordable; log actual
+sample duration, missed intervals and coverage. Background driver overhead
+must be measured, not assumed small.
+
+Look for alignment between tool bursts, quota exhaustion, inference-thread
+run-queue delays and TTFT increases; do not name a starving vLLM thread solely
+from process wall time. Measure retained memory during LLM thinking separately
+from active-tool peak memory. Low-frequency PSS peaks are lower bounds.
+No artificial OOM pressure or host cache dropping. If original datasets do not
+stress memory capacity, report the occupancy/CPU tradeoff rather than manufacture
+a memory bottleneck. LLC/DRAM attribution still requires privileged counters;
+this round can characterize scheduling and state retention, not those counters.
+
+**Deliverables:** one turn-by-turn timeline with CPU pressure and session memory,
+one correctness/latency comparison, and one CPU-saved versus retained-memory
+plot. Preserve negative outcomes. Expand only if these comparisons expose a
+mechanism worth investigating. No broad K x thread x workload Cartesian sweep.
+
+## CPU characterization round 1: completed
+
+All 130 jobs completed in 2 h 16 min: three smoke jobs, one ten-window
+profiler pilot, and 126 measured conditions. All 3,087,326 measured calls
+matched numerical references. No LLM server ran during this round. These
+are closed-loop, saturated tool microbenchmarks on synthetic fixtures, not
+agent request latencies or newly collected production workloads.
+
+The 200 ms process sampler passed its five-pair legacy CSV/K20 pilot:
+median p95 overhead 1.27%, cgroup CPU/operation increase 1.60%, and throughput
+loss 0.83%, below the declared 3% gate. This gate covers that condition only.
+
+### Concurrency and quota
+
+Means over five repetitions, one configured native thread:
+
+| Tool | K20 throughput (ops/s) | K32 throughput (ops/s) | Change |
+|---|---:|---:|---:|
+| pandas 2.3.3 CSV + groupby | 12.790 | 11.647 | -8.9% |
+| Preloaded dataframe groupby | 98.074 | 94.187 | -4.0% |
+| SQLite scan + sum | 2684.451 | 2089.524 | -22.2% |
+
+CSV worker wall/CPU time rises from 1.546/1.545 s at K20 to 2.711/1.843 s
+at K32. Thus both off-CPU delay and CPU cost per operation increase. K32
+consumes about 21.8 CPU-equivalents and incurs roughly 607 throttled periods
+per run, whereas K20 has none. CPU PSI some rises to 31.0% and the observed
+worker schedstat wait/(runtime+wait) ratio is about 32%. The latter is a
+sampled scheduler-accounting ratio, not an exact decomposition of request
+latency or a separate measurement of quota-wait time.
+
+Preloading removes CSV parsing and repeated file reads but does not remove
+the K32 throughput decline. This weakens a disk-only explanation. It does
+not isolate cache versus DRAM, since preloading also changes allocations
+and working sets. Increased CPU time per operation leaves room for cache,
+memory, frequency, kernel overhead and other effects; counters are needed
+to distinguish them.
+
+### Native-thread oversubscription
+
+Means over three repetitions of pandas 3.1.2 CSV + groupby:
+
+| K | Throughput, 1 parser thread | Throughput, 6 parser threads | Throttled periods, 1 vs 6 threads |
+|---|---:|---:|---:|
+| 8 | 11.903 ops/s | 21.858 ops/s | 0% vs 42.5% |
+| 20 | 26.935 ops/s | 17.729 ops/s | 0% vs 99.3% |
+| 32 | 22.940 ops/s | 13.706 ops/s | 99.2% vs 99.7% |
+
+Per-call parallelism helps at low process concurrency and hurts aggregate
+throughput at higher concurrency. Therefore K alone does not describe CPU
+pressure: native thread parallelism and phase overlap matter as well.
+Legacy workers each have three live threads but approximately one advancing
+CPU-time thread; live thread count alone overstates their parallel demand.
+Short-lived parser threads can start and exit between snapshots, so observed
+active-thread counts are incomplete and cannot be read as simultaneous cores.
+
+### Memory and measurement limits
+
+Measured cgroup memory PSI, reclaim scans and memory-limit/OOM events are
+zero throughout. Worker storage read_bytes deltas are zero after warmup;
+major faults are absent or rare. Sampled peak aggregate worker PSS reaches
+about 12.5 GiB in the largest modern setting, below the 110 GiB container
+limit. These observations argue against capacity/reclaim or storage reads
+as the dominant explanation for this warmed workload. They do not rule out
+DRAM-bandwidth or CPU-cache contention; neither was measured directly.
+
+**Profiler limitation discovered after the pilot:** procfs scans average
+2.1-2.7 s at modern K32/T4-T6, with a maximum near 4 s, despite a requested
+200 ms interval. Samples are sequential and non-atomic. The nominal period
+therefore does not describe actual resolution, and profiler overhead is
+unvalidated in these conditions. SQL's short calls may also incur significant
+pool/client overhead. Treat these results as mechanism evidence requiring
+a targeted sampler-off confirmation, not an unbiased final performance curve.
+
+Next: repeat K20/K32 and modern T1/T6 with instrumentation disabled and with
+a cheaper sampler, counterbalanced across five pairs. Move PSS/NUMA scans out
+of the high-rate path and explicitly record thread lifetime/coverage. Validate
+that the throughput reversal persists before the large agent sweep or claims
+about exact thread-wait shares. Then proceed to fixed inference/tool replay.
+
+Local summaries and figures: `runs/cpu_characterization_round1/analysis/`
+(`per_run.csv`, `group_means.csv`, `legacy_scaling.png`, `native_threads.png`).
+Metadata, per-run manifests and derived timelines are downloaded. Approximately
+14 GiB of original JSONL traces remain on AutoDL at
+`/root/autodl-tmp/hardware-investigation/runs/cpu_characterization_round1/`;
+the summary download is not a full raw-data backup. Compact evidence is published
+separately on the results branch under `runs/cpu_characterization_round1/` and
+`figures/cpu_characterization_round1/`.
 
 ## Next protocol: characterize resources before expanding the policy sweep
 
-Status: proposed, not launched. The completed measurements below establish a
-quota-sensitive regime, not cache or memory-bandwidth attribution. Two seeds
-are insufficient for a final benefit-region claim.
+Status: the profiling pilot and first tool-only characterization above are
+complete. The larger mixed-agent sweep, fixed replay and real-application
+adapters below remain planned. The measurements establish a quota-sensitive
+regime, not cache or memory-bandwidth attribution.
 
 ### What to measure and how to distinguish causes
 

@@ -20,10 +20,20 @@ try {
       $taskState = $taskLine | ConvertFrom-Json
       $taskMessage = "Stage: $($taskState.stage); exit: $($taskState.exit_code)"
       $taskEntry = "$(Get-Date -Format o) $taskMessage"
-      Write-Host $taskEntry
       Add-Content -LiteralPath $taskLog -Value $taskEntry
-      $taskIcon.ShowBalloonTip(10000, 'AutoDL project update', "$taskMessage`nReturn to Codex to continue.", [System.Windows.Forms.ToolTipIcon]::Info)
-      [System.Media.SystemSounds]::Asterisk.Play()
+      if ($null -ne $taskState.exit_code) {
+        Write-Progress -Activity 'Hardware experiments' -Completed
+        if ($taskState.exit_code -eq 0) { $taskMessage = 'All experiments completed successfully.' }
+        else { $taskMessage = "Experiments stopped with exit code $($taskState.exit_code). Return to Codex to inspect the failure." }
+        Write-Host $taskMessage
+        $taskIcon.ShowBalloonTip(10000, 'Hardware experiments finished', "$taskMessage`nReturn to Codex to continue.", [System.Windows.Forms.ToolTipIcon]::Info)
+        [System.Media.SystemSounds]::Asterisk.Play()
+      } elseif ($taskState.total -gt 0) {
+        $taskPercent = [Math]::Min(99, [Math]::Floor(100 * $taskState.completed / $taskState.total))
+        Write-Progress -Activity 'Hardware experiments' -Status "$taskPercent% overall ($($taskState.completed)/$($taskState.total) jobs); running" -PercentComplete $taskPercent
+      } else {
+        Write-Progress -Activity 'Hardware experiments' -Status 'Preparing / running' -PercentComplete -1
+      }
     } catch { Write-Host $taskLine }
   }
   if ($LASTEXITCODE -ne 0) {
