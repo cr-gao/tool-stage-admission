@@ -1,5 +1,5 @@
 ﻿"""Analyze final-round records; run with --input and --out directories."""
-import argparse,json,statistics as st,collections
+import argparse,json,statistics as st,collections,gzip
 from pathlib import Path
 
 def main():
@@ -9,7 +9,10 @@ def main():
   for k in [1,20,48]:
    cells=[]
    for d in sorted(a.input.glob(f'phase_{mode}_K{k}_s*')):
-    rows=[json.loads(l) for l in (d/'operations.jsonl').read_text().splitlines()];parts=collections.defaultdict(list)
+    raw=d/'operations.jsonl'
+    stream=raw.open() if raw.exists() else gzip.open(d/'operations.jsonl.gz','rt')
+    with stream:rows=[json.loads(l) for l in stream]
+    parts=collections.defaultdict(list)
     assert all(r['answers']==json.loads((a.input/'manifest.json').read_text())['reference'] for r in rows)
     for r in rows:
      for x in r['phases']:parts[x['name']].append(x)
