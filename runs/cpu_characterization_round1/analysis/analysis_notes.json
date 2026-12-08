@@ -1,0 +1,12 @@
+{
+  "run_count": 126,
+  "calls": 3087326,
+  "correct": 3087326,
+  "limitations": [
+    "Thread activity means CPU-tick advancement between snapshots, not simultaneous execution.",
+    "schedstat waits exclude unobserved intervals and do not separately identify quota wait.",
+    "PSS sampled approximately every 2s; peaks are lower bounds.",
+    "Cgroup file/anon include other processes; CPU cache and DRAM bandwidth unmeasured.",
+    "Means are across runs; throughput includes final drain; closed-loop tool-only workload."
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "profile": "frame_groupby",
+  "k": 16,
+  "parser_threads": 1,
+  "duration_target_s": 60.0,
+  "span_including_drain_s": 60.20461883535609,
+  "detailed": true,
+  "interval_s": 0.2,
+  "n": 4837,
+  "correct": 4837,
+  "throughput_rps": 80.34267293059246,
+  "p95_worker_s": 0.23380662547424436,
+  "p95_client_s": 0.23456228422001002,
+  "mean_worker_cpu_s": 0.19804289631527808,
+  "cgroup_delta": {
+    "usage_usec": 974460075,
+    "user_usec": 762371173,
+    "system_usec": 212088902,
+    "nr_periods": 602,
+    "nr_throttled": 0,
+    "throttled_usec": 0
+  },
+  "workers": [
+    {
+      "pid": 8051,
+      "answer": 5438.29,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 8053,
+      "answer": 5438.29,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 8041,
+      "answer": 5438.29,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 8045,
+      "answer": 5438.29,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 8040,
+      "answer": 5438.29,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 8055,
+      "answer": 5438.29,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 8044,
+      "answer": 5438.29,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 8043,
+      "answer": 5438.29,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 8049,
+      "answer": 5438.29,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 8048,
+      "answer": 5438.29,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 8046,
+      "answer": 5438.29,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 8042,
+      "answer": 5438.29,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 8052,
+      "answer": 5438.29,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 8047,
+      "answer": 5438.29,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 8054,
+      "answer": 5438.29,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 8050,
+      "answer": 5438.29,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    }
+  ],
+  "proc_clk_tck": 100,
+  "load_model": "closed-loop saturation; one outstanding call per worker/client"
+}

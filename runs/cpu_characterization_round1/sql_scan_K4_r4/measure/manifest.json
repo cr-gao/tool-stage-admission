@@ -1,0 +1,51 @@
+{
+  "profile": "sql_scan",
+  "k": 4,
+  "parser_threads": 1,
+  "duration_target_s": 60.0,
+  "span_including_drain_s": 60.00453652674332,
+  "detailed": true,
+  "interval_s": 0.2,
+  "n": 45236,
+  "correct": 45236,
+  "throughput_rps": 753.8763336641863,
+  "p95_worker_s": 0.0054151000222191215,
+  "p95_client_s": 0.005841123522259295,
+  "mean_worker_cpu_s": 0.004948469181205238,
+  "cgroup_delta": {
+    "usage_usec": 246294799,
+    "user_usec": 165711045,
+    "system_usec": 80583753,
+    "nr_periods": 600,
+    "nr_throttled": 0,
+    "throttled_usec": 0
+  },
+  "workers": [
+    {
+      "pid": 7592,
+      "answer": 72417357235.37,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 7591,
+      "answer": 72417357235.37,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 7594,
+      "answer": 72417357235.37,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    },
+    {
+      "pid": 7593,
+      "answer": 72417357235.37,
+      "pandas": "2.3.3",
+      "parser_threads": null
+    }
+  ],
+  "proc_clk_tck": 100,
+  "load_model": "closed-loop saturation; one outstanding call per worker/client"
+}

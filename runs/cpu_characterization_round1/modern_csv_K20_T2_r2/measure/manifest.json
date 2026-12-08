@@ -1,0 +1,147 @@
+{
+  "profile": "csv_groupby",
+  "k": 20,
+  "parser_threads": 2,
+  "duration_target_s": 60.0,
+  "span_including_drain_s": 60.552048306912184,
+  "detailed": true,
+  "interval_s": 0.2,
+  "n": 1300,
+  "correct": 1300,
+  "throughput_rps": 21.469133354677968,
+  "p95_worker_s": 1.0177738873986528,
+  "p95_client_s": 1.0189714832697063,
+  "mean_worker_cpu_s": 1.0052116622515384,
+  "cgroup_delta": {
+    "usage_usec": 1326682252,
+    "user_usec": 932356745,
+    "system_usec": 394325506,
+    "nr_periods": 606,
+    "nr_throttled": 601,
+    "throttled_usec": 615633944
+  },
+  "workers": [
+    {
+      "pid": 34251,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34257,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34256,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34258,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34248,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34252,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34259,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34246,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34261,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34245,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34247,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34254,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34262,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34260,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34249,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34255,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34253,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34250,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34244,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    },
+    {
+      "pid": 34243,
+      "answer": 5438.29,
+      "pandas": "3.1.2",
+      "parser_threads": 2
+    }
+  ],
+  "proc_clk_tck": 100,
+  "load_model": "closed-loop saturation; one outstanding call per worker/client"
+}

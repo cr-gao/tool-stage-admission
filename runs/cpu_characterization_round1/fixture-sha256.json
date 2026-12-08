@@ -1,0 +1,6 @@
+{
+  "tpch.db": "d6f78d41f2794890c8cdb393498044410a1b5220ecc3cf8e1a60b71d95a030a9",
+  "events_small.csv": "ea561a79428fd6414356e3f400492e7f7c35b23c6cb1538ae50c808f6a6bdd18",
+  "events_medium.csv": "81f7ce6a5381590f04ab6d9ac5bd362fae337bf9794f914dcd349a289cfd38eb",
+  "events_large.csv": "60a2a02ee9ba9b06827822cea2d83eab55bc6c6058a59fde521fae0d09f3bcc3"
+}

@@ -1,0 +1,5 @@
+{
+  "experiments/cpu_characterization.py": "8428a15bfefa1ee5d98f1b6c31464ea2010f1422050ad2458952a63d69368e15",
+  "experiments/run_cpu_round.py": "70010f43dcb0513695975645f73312808e2ae989db9580475ea192a591702fb9",
+  "experiments/hardware_probe.py": "3fdb0c560a7a0c86eb5eed35febef080fa33b3ac04c466baa2bc2f8d8ba89ae0"
+}
