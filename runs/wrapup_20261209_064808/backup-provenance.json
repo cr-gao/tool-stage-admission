@@ -1,0 +1,14 @@
+{
+  "local_archive_sha256": "a72a797af3fa33bee9978acf1fff6b09eab16144674b21cd3f5234305f0151b7",
+  "sessions": 110694,
+  "cells": 74,
+  "exclusions": [
+    "prompts",
+    "generated prose",
+    "per-session memory samples",
+    "workspaces",
+    "logs",
+    "source files"
+  ],
+  "retained": "Per-session timing, tool phases, usage, correctness, worker metadata; cgroup samples ~1 Hz and endpoints; GPU/frequency telemetry."
+}

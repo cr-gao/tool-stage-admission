@@ -1,0 +1,27 @@
+{
+  "n": 3,
+  "correct": 3,
+  "errors": 0,
+  "span_s": 26.457670867908746,
+  "p50_s": 13.854136678981513,
+  "p95_s": 19.27099656784931,
+  "mean_session_s": 8.782399243519952,
+  "mean_tool_cpu_s": 1.6246649193333333,
+  "mean_tool_wall_s": 1.6227038816238444,
+  "mean_tool_calls": 2.0,
+  "config": {
+    "data": "/root/autodl-tmp/hardware-investigation/final_inputs",
+    "out": "/root/autodl-tmp/hardware-investigation/runs/wrapup_20261209_064808/smoke_report",
+    "split": "all",
+    "ids": "",
+    "mode": "reload",
+    "requests": 3,
+    "rate": 0.5,
+    "n_cap": 1,
+    "k": 1,
+    "seed": 0,
+    "profile": true,
+    "replay": null,
+    "workflow_style": "report"
+  }
+}

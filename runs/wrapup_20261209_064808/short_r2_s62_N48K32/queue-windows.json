@@ -1,0 +1,72 @@
+[
+  {
+    "offset_s": 0,
+    "arrivals": 271,
+    "completions": 182,
+    "backlog_at_end": 89,
+    "not_admitted_at_end": 41
+  },
+  {
+    "offset_s": 30,
+    "arrivals": 270,
+    "completions": 221,
+    "backlog_at_end": 138,
+    "not_admitted_at_end": 91
+  },
+  {
+    "offset_s": 60,
+    "arrivals": 268,
+    "completions": 220,
+    "backlog_at_end": 186,
+    "not_admitted_at_end": 138
+  },
+  {
+    "offset_s": 90,
+    "arrivals": 235,
+    "completions": 221,
+    "backlog_at_end": 200,
+    "not_admitted_at_end": 153
+  },
+  {
+    "offset_s": 120,
+    "arrivals": 238,
+    "completions": 225,
+    "backlog_at_end": 213,
+    "not_admitted_at_end": 165
+  },
+  {
+    "offset_s": 150,
+    "arrivals": 265,
+    "completions": 231,
+    "backlog_at_end": 247,
+    "not_admitted_at_end": 199
+  },
+  {
+    "offset_s": 180,
+    "arrivals": 296,
+    "completions": 214,
+    "backlog_at_end": 329,
+    "not_admitted_at_end": 281
+  },
+  {
+    "offset_s": 210,
+    "arrivals": 248,
+    "completions": 237,
+    "backlog_at_end": 340,
+    "not_admitted_at_end": 292
+  },
+  {
+    "offset_s": 240,
+    "arrivals": 69,
+    "completions": 226,
+    "backlog_at_end": 183,
+    "not_admitted_at_end": 136
+  },
+  {
+    "offset_s": 270,
+    "arrivals": 0,
+    "completions": 183,
+    "backlog_at_end": 0,
+    "not_admitted_at_end": 0
+  }
+]

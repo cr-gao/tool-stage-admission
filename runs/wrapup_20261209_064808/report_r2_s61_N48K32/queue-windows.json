@@ -1,0 +1,114 @@
+[
+  {
+    "offset_s": 0,
+    "arrivals": 284,
+    "completions": 99,
+    "backlog_at_end": 185,
+    "not_admitted_at_end": 137
+  },
+  {
+    "offset_s": 30,
+    "arrivals": 260,
+    "completions": 144,
+    "backlog_at_end": 301,
+    "not_admitted_at_end": 253
+  },
+  {
+    "offset_s": 60,
+    "arrivals": 262,
+    "completions": 145,
+    "backlog_at_end": 418,
+    "not_admitted_at_end": 370
+  },
+  {
+    "offset_s": 90,
+    "arrivals": 289,
+    "completions": 144,
+    "backlog_at_end": 563,
+    "not_admitted_at_end": 515
+  },
+  {
+    "offset_s": 120,
+    "arrivals": 265,
+    "completions": 146,
+    "backlog_at_end": 682,
+    "not_admitted_at_end": 635
+  },
+  {
+    "offset_s": 150,
+    "arrivals": 271,
+    "completions": 141,
+    "backlog_at_end": 812,
+    "not_admitted_at_end": 764
+  },
+  {
+    "offset_s": 180,
+    "arrivals": 283,
+    "completions": 141,
+    "backlog_at_end": 954,
+    "not_admitted_at_end": 906
+  },
+  {
+    "offset_s": 210,
+    "arrivals": 246,
+    "completions": 145,
+    "backlog_at_end": 1055,
+    "not_admitted_at_end": 1007
+  },
+  {
+    "offset_s": 240,
+    "arrivals": 0,
+    "completions": 141,
+    "backlog_at_end": 914,
+    "not_admitted_at_end": 866
+  },
+  {
+    "offset_s": 270,
+    "arrivals": 0,
+    "completions": 143,
+    "backlog_at_end": 771,
+    "not_admitted_at_end": 723
+  },
+  {
+    "offset_s": 300,
+    "arrivals": 0,
+    "completions": 144,
+    "backlog_at_end": 627,
+    "not_admitted_at_end": 579
+  },
+  {
+    "offset_s": 330,
+    "arrivals": 0,
+    "completions": 146,
+    "backlog_at_end": 481,
+    "not_admitted_at_end": 434
+  },
+  {
+    "offset_s": 360,
+    "arrivals": 0,
+    "completions": 144,
+    "backlog_at_end": 337,
+    "not_admitted_at_end": 290
+  },
+  {
+    "offset_s": 390,
+    "arrivals": 0,
+    "completions": 144,
+    "backlog_at_end": 193,
+    "not_admitted_at_end": 145
+  },
+  {
+    "offset_s": 420,
+    "arrivals": 0,
+    "completions": 132,
+    "backlog_at_end": 61,
+    "not_admitted_at_end": 13
+  },
+  {
+    "offset_s": 450,
+    "arrivals": 0,
+    "completions": 61,
+    "backlog_at_end": 0,
+    "not_admitted_at_end": 0
+  }
+]

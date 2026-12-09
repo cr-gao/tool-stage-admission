@@ -1,0 +1,27 @@
+{
+  "n": 949,
+  "correct": 949,
+  "errors": 0,
+  "span_s": 254.34295059833676,
+  "p50_s": 9.530786568749207,
+  "p95_s": 9.904783554710708,
+  "mean_session_s": 9.523893925199408,
+  "mean_tool_cpu_s": 1.5886905546680716,
+  "mean_tool_wall_s": 1.5886017052325232,
+  "mean_tool_calls": 2.0,
+  "config": {
+    "data": "/root/autodl-tmp/hardware-investigation/final_inputs",
+    "out": "/root/autodl-tmp/hardware-investigation/runs/wrapup_20261209_064808/report_r0_s62_N48K32",
+    "split": "all",
+    "ids": "",
+    "mode": "reload",
+    "requests": 949,
+    "rate": 3.9553666836,
+    "n_cap": 48,
+    "k": 32,
+    "seed": 62,
+    "profile": true,
+    "replay": null,
+    "workflow_style": "report"
+  }
+}

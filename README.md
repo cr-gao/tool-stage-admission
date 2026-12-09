@@ -42,3 +42,10 @@ Recompute with [research/hardware-contention at 01950c9](https://github.com/cr-g
 ```sh
 python -m experiments.analyze_final_round --input runs/final_20261209_041345 --out figures/final_20261209_041345
 ```
+
+
+## Final controlled N/K wrap-up (2026-12-09)
+
+[runs/wrapup_20261209_064808/](runs/wrapup_20261209_064808/) contains 74 completed cells, 110,688 measured sessions plus six smoke sessions. [figures/wrapup_20261209_064808/](figures/wrapup_20261209_064808/) contains paired policy plots and the per-cell summary table. Four N/K settings, three loads, two LLM output demands, three paired seeds.
+
+Fixed-K results show that a higher N hurts short-output CPU-heavy overload but helps longer inference overlap. N48/K20 improves short-output overloaded p95 over N32/K32 in all three seeds; long-output K seldom binds. Claims are restricted to the measured configurations and finite-batch loads. See the run README and code-reference.json for reproduction and limitations.

@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/cr-gao/tool-stage-admission",
+  "branch": "research/hardware-contention",
+  "commit": "bb52597",
+  "note": "Post-run publication/reproducibility commit. Exact executed file hashes retained separately; analysis now also reads compact records."
+}

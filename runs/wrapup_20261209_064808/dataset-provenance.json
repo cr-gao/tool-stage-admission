@@ -1,0 +1,8 @@
+{
+  "reused_input_directory": "/root/autodl-tmp/hardware-investigation/final_inputs",
+  "prepared_by_run": "final_20261209_041345",
+  "parent_provenance": "../final_20261209_041345/dataset-provenance.json",
+  "scale": 16,
+  "rows": 2211776,
+  "limitation": "Wrap-up manifest stores reference answers; no independent input-file hash was captured for this run."
+}

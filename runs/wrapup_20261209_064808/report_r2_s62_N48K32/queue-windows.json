@@ -1,0 +1,107 @@
+[
+  {
+    "offset_s": 0,
+    "arrivals": 271,
+    "completions": 103,
+    "backlog_at_end": 168,
+    "not_admitted_at_end": 121
+  },
+  {
+    "offset_s": 30,
+    "arrivals": 270,
+    "completions": 146,
+    "backlog_at_end": 292,
+    "not_admitted_at_end": 244
+  },
+  {
+    "offset_s": 60,
+    "arrivals": 268,
+    "completions": 150,
+    "backlog_at_end": 410,
+    "not_admitted_at_end": 363
+  },
+  {
+    "offset_s": 90,
+    "arrivals": 235,
+    "completions": 147,
+    "backlog_at_end": 498,
+    "not_admitted_at_end": 450
+  },
+  {
+    "offset_s": 120,
+    "arrivals": 238,
+    "completions": 147,
+    "backlog_at_end": 589,
+    "not_admitted_at_end": 541
+  },
+  {
+    "offset_s": 150,
+    "arrivals": 265,
+    "completions": 148,
+    "backlog_at_end": 706,
+    "not_admitted_at_end": 658
+  },
+  {
+    "offset_s": 180,
+    "arrivals": 296,
+    "completions": 148,
+    "backlog_at_end": 854,
+    "not_admitted_at_end": 807
+  },
+  {
+    "offset_s": 210,
+    "arrivals": 248,
+    "completions": 154,
+    "backlog_at_end": 948,
+    "not_admitted_at_end": 900
+  },
+  {
+    "offset_s": 240,
+    "arrivals": 69,
+    "completions": 144,
+    "backlog_at_end": 873,
+    "not_admitted_at_end": 825
+  },
+  {
+    "offset_s": 270,
+    "arrivals": 0,
+    "completions": 145,
+    "backlog_at_end": 728,
+    "not_admitted_at_end": 680
+  },
+  {
+    "offset_s": 300,
+    "arrivals": 0,
+    "completions": 145,
+    "backlog_at_end": 583,
+    "not_admitted_at_end": 535
+  },
+  {
+    "offset_s": 330,
+    "arrivals": 0,
+    "completions": 148,
+    "backlog_at_end": 435,
+    "not_admitted_at_end": 388
+  },
+  {
+    "offset_s": 360,
+    "arrivals": 0,
+    "completions": 144,
+    "backlog_at_end": 291,
+    "not_admitted_at_end": 243
+  },
+  {
+    "offset_s": 390,
+    "arrivals": 0,
+    "completions": 147,
+    "backlog_at_end": 144,
+    "not_admitted_at_end": 97
+  },
+  {
+    "offset_s": 420,
+    "arrivals": 0,
+    "completions": 144,
+    "backlog_at_end": 0,
+    "not_admitted_at_end": 0
+  }
+]

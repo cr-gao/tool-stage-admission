@@ -1,0 +1,42 @@
+{
+  "rates": [
+    3.9553666836,
+    6.2626639157,
+    9.0
+  ],
+  "styles": [
+    "short",
+    "report"
+  ],
+  "seeds": [
+    60,
+    61,
+    62
+  ],
+  "offered_duration_s": 240,
+  "configs": [
+    [
+      "N48K48",
+      48,
+      48
+    ],
+    [
+      "N48K32",
+      48,
+      32
+    ],
+    [
+      "N32K32",
+      32,
+      32
+    ],
+    [
+      "N48K20",
+      48,
+      20
+    ]
+  ],
+  "correctness": "Deterministic tools only; model prose ungraded",
+  "selection": "Fixed in advance. All four configs rerun, cyclic counterbalanced order. No positive-result stopping.",
+  "interpretation": "Shared CPU quota; higher offered load may overload. Capacity and steady-state not assumed."
+}
