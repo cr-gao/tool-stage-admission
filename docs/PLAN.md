@@ -1,5 +1,8 @@
 # Project plan (written 2026-10-17, revised the same day after review; 3 days before the midterm)
 
+Current hardware findings and the next protocol are maintained in
+[EXPERIMENT_LOG.md](EXPERIMENT_LOG.md). The plan below is historical.
+
 Research notes behind this plan: `docs/research/01_papers_agent_serving.md`,
 `02_classic_systems_prior_art.md`, `03_reusable_infra.md`.
 

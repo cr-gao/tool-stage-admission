@@ -50,6 +50,8 @@ async def test_global_cap_limits_in_flight_requests_and_records_admission_wait()
     assert max_overlap([(r["t_admit"], r["t_end"]) for r in recs]) <= 2
     assert max(r["t_admit"] - r["t_arrival"] for r in recs) >= 0.35
     assert all(r["latency_s"] == r["t_end"] - r["t_arrival"] for r in recs)
+    assert all(r["scheduled_mono_s"] <= r["wake_mono_s"] <= r["admit_mono_s"] <= r["end_mono_s"] for r in recs)
+    assert all(r["scheduled_latency_s"] >= r["generator_lag_s"] >= 0 for r in recs)
 
 
 def test_summarize_reports_tail_latency_goodput_and_tool_fraction():

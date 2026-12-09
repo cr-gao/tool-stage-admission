@@ -2,6 +2,7 @@ import argparse
 import asyncio
 import json
 import time
+from dataclasses import asdict
 from pathlib import Path
 
 import httpx
@@ -31,7 +32,8 @@ async def _run(a):
     (await executor.post("/admin/k", json={"k": a.k})).raise_for_status()
     model = ChatOpenAI(base_url=a.model_url, api_key="x", model=a.model, temperature=0, seed=0, max_tokens=512, timeout=600, max_retries=0)
     agent = build_agent(model, a.family, tasks[0].fixture, executor)
-    sampler = Sampler(httpx.AsyncClient(base_url=a.model_url.removesuffix("/v1")), Path(a.cpu_stat))
+    metrics_client = httpx.AsyncClient(base_url=a.model_url.removesuffix("/v1"))
+    sampler = Sampler(metrics_client, Path(a.cpu_stat))
     await sampler.start()
     t0 = time.time()
     recs = await run_open_loop(tasks, a.rate, a.n_requests, a.n_cap, lambda t, rid: run_task(agent, t, rid), a.seed)
@@ -39,11 +41,17 @@ async def _run(a):
     monitor = await sampler.stop()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(recs).to_csv(out / "requests.csv", index=False)
+    (out / "requests.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
+    (out / "samples.jsonl").write_text("".join(json.dumps(r) + "\n" for r in sampler.samples))
+    (out / "tasks.json").write_text(json.dumps([asdict(t) for t in tasks], indent=2))
+    pd.DataFrame([{k: v for k, v in r.items() if k not in ("tool_records", "llm_spans")} for r in recs]).to_csv(out / "requests.csv", index=False)
     summary = summarize(recs, a.slo)
-    manifest = {**vars(a), "wall_s": wall, "executor_stats": (await executor.get("/stats")).json(), "summary": summary, "monitor": monitor}
+    manifest = {**vars(a), "schema_version": 2, "wall_s": wall, "executor_stats": (await executor.get("/stats")).json(), "summary": summary, "monitor": monitor,
+                "timing_note": "legacy latency_s starts at coroutine wake; scheduled_latency_s includes generator lag; monotonic spans available in requests.jsonl"}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, default=str))
     print(json.dumps({**summary, **monitor}, indent=2))
+    await executor.aclose()
+    await metrics_client.aclose()
 
 
 def cmd_run(a):

@@ -12,14 +12,22 @@ from agentserve.workloads import Task, is_correct, system_prompt
 _REQUEST_ID: ContextVar[str] = ContextVar("request_id")
 _TOOL_RECORDS: ContextVar[list] = ContextVar("tool_records")
 _LLM_SECONDS: ContextVar[list] = ContextVar("llm_seconds")
+_LLM_SPANS: ContextVar[list] = ContextVar("llm_spans")
 
 
 class _ModelTimer(AgentMiddleware):
     async def awrap_model_call(self, request, handler):
-        t = time.time()
-        response = await handler(request)
-        _LLM_SECONDS.get().append(time.time() - t)
-        return response
+        t = time.monotonic()
+        error = None
+        try:
+            return await handler(request)
+        except Exception as exc:
+            error = f"{type(exc).__name__}: {exc}"[:500]
+            raise
+        finally:
+            end = time.monotonic()
+            _LLM_SECONDS.get().append(end - t)
+            _LLM_SPANS.get().append({"start_mono_s": t, "end_mono_s": end, "error": error})
 
 
 def build_agent(model, family: str, fixture: str, executor: httpx.AsyncClient):
@@ -49,6 +57,7 @@ async def run_task(agent, task: Task, request_id: str, max_steps: int = 8) -> di
     _REQUEST_ID.set(request_id)
     _TOOL_RECORDS.set([])
     _LLM_SECONDS.set([])
+    _LLM_SPANS.set([])
     t0 = time.time()
     answer_text, error = "", None
     try:
@@ -77,4 +86,6 @@ async def run_task(agent, task: Task, request_id: str, max_steps: int = 8) -> di
         "answer_text": answer_text[-300:],
         "correct": is_correct(task.answer, answer_text),
         "error": error,
+        "tool_records": tools,
+        "llm_spans": _LLM_SPANS.get(),
     }

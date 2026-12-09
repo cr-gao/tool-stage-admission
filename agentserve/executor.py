@@ -15,7 +15,22 @@ def _init_worker():
 
 
 def _call(fn, args):
-    return fn(**args)
+    from agentserve.tools import PHASES
+    phases = []
+    token = PHASES.set(phases)
+    start, cpu = time.monotonic(), time.process_time()
+    error = None
+    try:
+        result = fn(**args)
+    except Exception as exc:
+        error = f"{type(exc).__name__}: {exc}"
+        result = {"error": error}
+    finally:
+        end, used = time.monotonic(), time.process_time() - cpu
+        PHASES.reset(token)
+    return {"result": result, "worker": {"pid": os.getpid(), "start_mono_s": start,
+            "end_mono_s": end, "wall_s": end - start, "cpu_s": used,
+            "phases": phases, "error": error}}
 
 
 class ToolPool:
@@ -38,11 +53,17 @@ class ToolPool:
     async def run(self, tool: str, args: dict) -> dict:
         fn = self.tools[tool]
         t_enqueue = time.time()
+        enqueue_mono = time.monotonic()
         async with self.limiter:
             t_start = time.time()
-            result = await asyncio.get_running_loop().run_in_executor(self.pool, _call, fn, args)
+            start_mono = time.monotonic()
+            completed = await asyncio.get_running_loop().run_in_executor(self.pool, _call, fn, args)
+            end_mono = time.monotonic()
             t_end = time.time()
-        return {"result": result, "t_enqueue": t_enqueue, "t_start": t_start, "t_end": t_end, "k": self.k}
+        return {**completed, "t_enqueue": t_enqueue, "t_start": t_start, "t_end": t_end, "k": self.k,
+                "enqueue_mono_s": enqueue_mono, "start_mono_s": start_mono, "end_mono_s": end_mono,
+                "dispatch_s": completed["worker"]["start_mono_s"] - start_mono,
+                "return_s": end_mono - completed["worker"]["end_mono_s"]}
 
     def shutdown(self) -> None:
         self.pool.shutdown(wait=False, cancel_futures=True)
