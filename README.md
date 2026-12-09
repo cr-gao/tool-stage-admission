@@ -1,6 +1,7 @@
 # agentserve: measuring tool-stage admission control for LLM agent serving
 
 Course project (CS 395T, Fall 2026).
+Final presentation story, configurations, evidence and limitations: [docs/final_pre_guide.md](docs/final_pre_guide.md).
 Hardware findings and next experiment: [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md).
 Plan: `docs/PLAN.md`. Every run is logged in `docs/EXPERIMENT_LOG.md`. Prior-work notes: `docs/research/`.
 
