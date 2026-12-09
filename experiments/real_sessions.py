@@ -117,7 +117,10 @@ async def session(task,rid,client,limiter,a,replay=None):
         elif task.get('workflow'):
             # Controlled tool code with real interleaved model interpretation.
             from experiments.context_budget import fit_context, server_count
-            messages=[{'role':'system','content':'You interpret validated payment-analysis outputs. Reply with one short sentence describing the supplied counts. Do not generate code.'},
+            report=getattr(a,'workflow_style','short')=='report'
+            output_tokens=384 if report else 96
+            instruction=('Write a structured analytical report of 220-260 words about each supplied validated output. Explain the reported fields, distinguish what the checks establish from what remains unknown, and suggest follow-up checks. Use only supplied facts; do not invent measurements or generate code.' if report else 'Reply with one short sentence describing the supplied counts. Do not generate code.')
+            messages=[{'role':'system','content':'You interpret validated payment-analysis outputs. '+instruction},
                       {'role':'user','content':task['question']}]
             rec['correct']=True
             for step in task['workflow']:
@@ -127,13 +130,13 @@ async def session(task,rid,client,limiter,a,replay=None):
                 if not matched:raise RuntimeError('Validated workflow output mismatch')
                 messages.append({'role':'user','content':'Analysis result: '+value['output']})
                 async def count_context(m,t):return await server_count(client,m,t)
-                messages,budget=await fit_context(messages,[],count_context,96)
+                messages,budget=await fit_context(messages,[],count_context,output_tokens)
                 start=time.monotonic();rec['phase']='LLM'
-                response=await client.chat.completions.create(model='qwen3-8b',messages=messages,temperature=0,seed=0,max_tokens=96)
+                response=await client.chat.completions.create(model='qwen3-8b',messages=messages,temperature=0,seed=0,max_tokens=output_tokens)
                 msg=response.choices[0].message
                 rec['model_calls'].append({'start_mono_s':start,'end_mono_s':time.monotonic(),
                     'request_messages':json.loads(json.dumps(messages)), 'usage':response.usage.model_dump(),
-                    'max_tokens':96,'context_budget':budget,'response':msg.model_dump(exclude_none=True)})
+                    'max_tokens':output_tokens,'finish_reason':response.choices[0].finish_reason,'context_budget':budget,'response':msg.model_dump(exclude_none=True)})
                 messages.append({'role':'assistant','content':msg.content or ''})
             rec['answer']=messages[-1]['content']
             rec['correctness_scope']='Deterministic tool outputs only; LLM prose is not graded.'
@@ -247,4 +250,5 @@ if __name__=='__main__':
     p.add_argument('--mode',choices=['cache','reload'],default='reload');p.add_argument('--requests',type=int,default=0)
     p.add_argument('--rate',type=float,default=.1);p.add_argument('--n-cap',type=int,default=1);p.add_argument('--k',type=int,default=1)
     p.add_argument('--seed',type=int,default=0);p.add_argument('--profile',action='store_true');p.add_argument('--replay',type=Path)
+    p.add_argument('--workflow-style',choices=['short','report'],default='short')
     asyncio.run(run(p.parse_args()))

@@ -719,3 +719,32 @@ The inference-only calibration accepted CPUs0–3: p95 .362 s vs unrestricted .3
 The supported story is two components: excessive runnable tool concurrency creates quota/scheduling delay and raises CPU service cost. Sorting/joining remain affected after parsing is removed. K can improve useful CPU throughput by reducing this excessive concurrency, while the value over a global N cap depends on workload balance and load. Cache misses, DRAM bandwidth saturation, and NUMA traffic remain unmeasured; hardware counters unavailable and schedstats disabled. Do not infer zero scheduler wait from exposed zero counters. A specific memory-hierarchy mechanism cannot be claimed. These results narrow the project claims and provide negative controls; a further broad sweep is not required to present the current evidence.
 
 Pending control: the measured N32/K32 versus N48/K20 comparison changes both caps. It ranks those configurations but does not isolate the effect of N. A fixed-K comparison N32/K32 versus N48/K32 is required before attributing any difference to session concurrency. Final controlled runs will also report actual cap binding and stage decomposition.
+
+## 2026-12-09 — Final controlled N/K wrap-up
+
+Run `wrapup_20261209_064808`: 74/74 jobs complete, including two smoke tests. All 110,688 measured sessions passed deterministic tool checks. Four configurations (N48/K48, N48/K32, N32/K32, N48/K20), three offered rates (3.955, 6.263, 9/s), short/report output styles, three paired seeds 60–62, approximately 240 seconds of offered arrivals per cell. Configuration order rotates; results are finite-batch measurements. Actual mean completion tokens per call: short 46.50, report 276.86; zero length finishes. This is controlled real-model interpretation of deterministic CPU tools, not autonomous tool selection.
+
+### Fixed-K comparison and workload dependence
+
+At short-output 9/s, p95 seconds for seeds60/61/62:
+
+| Configuration | Seed60 | Seed61 | Seed62 |
+|---|---:|---:|---:|
+| N48/K48 | 59.39 | 56.45 | 48.75 |
+| N48/K32 | 58.33 | 52.89 | 45.55 |
+| N32/K32 | 40.40 | 41.50 | 33.71 |
+| N48/K20 | 37.44 | 40.34 | 24.32 |
+
+Keeping K32 and increasing N worsens short-output p95 in all seeds. K32 does not sufficiently protect the CPU budget: N48/K32 tools average 3.51 s versus 2.12 s at N32/K32. N48/K20 adds tool waiting but improves p95 over N32/K32 by approximately 7.3%, 2.8%, 27.9%; median paired gain 7.3%. Completion rates averaged 7.27, 7.34, 7.68, 7.86/s respectively. All are below offered 9/s: retain overload/finite-batch qualification. This is evidence over the tested N32 comparator, not an exhaustive best-N-only guarantee.
+
+Short-output low load is flat; at 6.263/s all p95 values are around 3.9–4.2 s. Most caps barely bind there. At 9/s N48/K20 K is full for about 91.1% of the offered interval; N48/K32 K is full about 13.8%. Cap binding is reconstructed from recorded tool-execution intervals and therefore excludes small dispatch/transport portions of semaphore ownership.
+
+For report output at 3.955/s, N48/K32 p95 is 10.49/10.18/9.90 s versus N32/K32 56.19/52.43/43.60 s. Fixed K, higher N strongly helps. N32 spends about 88.1% of the offered interval at its session cap, with mean N wait 22.42 s; N48/K32 about 6.2%, mean N wait .03 s. Mean LLM time is 7.2–7.4 s per session, versus roughly 1.1 s for short output at low load. Larger N permits more sessions to overlap; the results do not alone establish GPU saturation or a hardware bottleneck. At report6.263/s and9/s, N48 variants also outperform N32 but accumulate queues. At fixed N48, K20/K32/K48 perform similarly: K is almost never full, so the report benefit must be attributed to N, not K.
+
+### Frozen scope of claims
+
+The supported result is workload-dependent decoupling: a low N helps prevent excessive CPU concurrency for short inference, but restricts overlap for longer inference. Independent K allows N48/K20 to perform well in both tested styles. The prior phase/preload experiments establish off-CPU delay plus rising CPU service cost; parsing removal does not eliminate the penalty. The placement negative control does not support inference CPU protection at its low offered inference demand. Cache/DRAM/NUMA mechanisms remain unresolved. Three seeds are reported individually; no request-level independence or universal optimality claim. No further broad experiment search is needed for the final presentation.
+
+Raw backup download: `.codex-notes/wrapup-analysis.tar.gz` (SHA256 `a72a797af3fa33bee9978acf1fff6b09eab16144674b21cd3f5234305f0151b7`). Per-cell archive publication must follow the established `runs/<tag>/<cell>/` layout, with figures separately under `figures/<tag>/`; this tar is local backup only. Automatic per-cell analysis and queue windows reside in the run's `analysis/` and cell directories. Full statistical/figure packaging and publication follow validation of the downloaded payload.
+
+Publication validation: compact per-cell records reproduce all 74 remote analysis rows within 1e-10 tolerance; 110,694 records including smoke match correctness counts. Results use runs/wrapup_20261209_064808 and figures/wrapup_20261209_064808. Original protocol, telemetry, exact executed hashes and reproducibility code references are included. Generated prose/prompts are excluded from compact publication. Full local backup remains preserved.
